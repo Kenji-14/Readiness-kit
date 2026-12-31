@@ -850,8 +850,8 @@
         </div>
         <div class="header-actions">
           <button class="btn btn-ghost-dark btn-sm" id="darkModeBtn" onclick="toggleDarkMode()">&#127769; Dark Mode</button>
-          <button class="btn btn-ghost-dark btn-sm" onclick="exportBackup()">&#11015; Save Backup (.json)</button>
-          <button class="btn btn-ghost-dark btn-sm" onclick="document.getElementById('importFile').click()">&#11014; Load Backup</button>
+          <button class="btn btn-ghost-dark btn-sm" onclick="exportBackup()" title="Downloads a small backup file to your computer so you can restore or move your progress to another device">&#11015; Save My Progress</button>
+          <button class="btn btn-ghost-dark btn-sm" onclick="document.getElementById('importFile').click()" title="Open a previously saved readiness kit backup file">&#11014; Restore Saved File</button>button>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
           <button class="btn btn-ghost-danger btn-sm" onclick="resetAllData()">&#8634; Reset All</button>
         </div>
@@ -1007,11 +1007,23 @@
             <button class="drawer-toggle" onclick="toggleDrawer('drw-p1-5', this)">How to do this &#9662;</button>
           </div>
           <div class="drawer-body" id="drw-p1-5">
+            <h4>1. Freeze Your Credit at All Three Bureaus (100% Free)</h4>
+            <p>A credit freeze blocks anyone from opening new credit in your name. You must place it separately at each bureau (skip paid "Credit Lock" upsells):</p>
             <ul>
               <li><strong>Equifax:</strong> <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener">equifax.com/personal/credit-report-services/credit-freeze/</a> &bull; <strong>888-298-0045</strong></li>
               <li><strong>Experian:</strong> <a href="https://www.experian.com/help/credit-freeze/" target="_blank" rel="noopener">experian.com/help/credit-freeze/</a> &bull; <strong>888-397-3742</strong></li>
               <li><strong>TransUnion:</strong> <a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener">transunion.com/credit-freeze</a> &bull; <strong>800-916-8800</strong></li>
             </ul>
+            <div class="callout"><strong>Quick Thaw Tip:</strong> When applying for a loan, card, or job, ask which single bureau they check so you only have to lift that one. Online or phone lifts take effect within <strong>1 hour</strong> (mail takes up to 3 business days).</div>
+
+            <h4>2. Check Your Free Weekly Credit Reports</h4>
+            <p>Review your reports for unfamiliar accounts at <a href="https://www.annualcreditreport.com" target="_blank" rel="noopener">annualcreditreport.com</a> or call <strong>1-877-322-8228</strong> (the only federally authorized free source—checking does not affect your credit score).</p>
+
+            <h4>3. Free Fraud Alerts (1 Call Notifies All 3 Bureaus)</h4>
+            <p>If your data is exposed in a breach, you can place a free 1-year <strong>Initial Fraud Alert</strong> with just <em>one</em> bureau—they are required to notify the other two automatically. (7-year Extended Alerts and 1-year Active Duty Military Alerts are also free.)</p>
+
+            <h4>4. If You Suspect Identity Theft</h4>
+            <p>Report it immediately at <a href="https://www.identitytheft.gov" target="_blank" rel="noopener">identitytheft.gov</a> or <strong>1-877-438-4338 (1-877-IDTHEFT)</strong> to get a step-by-step recovery plan, and file a local police report so you have a copy for creditors.</p>
           </div>
         </div>
 
