@@ -843,15 +843,13 @@
   <!-- HEADER -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <h1>72-Hour Cyber &amp; Disaster Readiness Kit</h1>
-          <span class="privacy-pill">&#128274; 100% Offline &bull; Zero Sign-In &bull; Zero Tracking &bull; Saves Locally</span>
-        </div>
+      <h1 style="margin: 0 0 10px;">72-Hour Cyber &amp; Disaster Readiness Kit</h1>
+      <div class="header-top" style="align-items: center;">
+        <span class="privacy-pill">&#128274; 100% Offline &bull; Zero Sign-In &bull; Zero Tracking &bull; Saves Locally</span>
         <div class="header-actions">
           <button class="btn btn-ghost-dark btn-sm" id="darkModeBtn" onclick="toggleDarkMode()">&#127769; Dark Mode</button>
           <button class="btn btn-ghost-dark btn-sm" onclick="exportBackup()" title="Downloads a small backup file to your computer so you can restore or move your progress to another device">&#11015; Save My Progress</button>
-          <button class="btn btn-ghost-dark btn-sm" onclick="document.getElementById('importFile').click()" title="Open a previously saved readiness kit backup file">&#11014; Restore Saved File</button>button>
+          <button class="btn btn-ghost-dark btn-sm" onclick="document.getElementById('importFile').click()" title="Open a previously saved readiness kit backup file">&#11014; Restore Saved File</button>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
           <button class="btn btn-ghost-danger btn-sm" onclick="resetAllData()">&#8634; Reset All</button>
         </div>
