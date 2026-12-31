@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>72-Hour Cyber &amp; Disaster Readiness Kit (Offline &amp; Private)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0369a1;
+      --accent-light: #e0f2fe;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-ink: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-ink: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-ink: #065f46;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Dark Mode Theme */
+    body.dark-mode {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-soft: #0f172a;
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --border: #475569;
+      --border-soft: #334155;
+      --accent: #38bdf8;
+      --accent-light: #0c4a6e;
+      --warn-bg: #451a03;
+      --warn-ink: #fde68a;
+      --danger-bg: #450a0a;
+      --danger-ink: #fecaca;
+      --ok-bg: #064e3b;
+      --ok-ink: #a7f3d0;
+    }
+    body.dark-mode .check-item,
+    body.dark-mode .data-table,
+    body.dark-mode .chain-step,
+    body.dark-mode .sheet-preview,
+    body.dark-mode .device-tag { background: #1e293b; color: #f1f5f9; }
+    body.dark-mode .check-item.done { background: #064e3b; border-color: #059669; }
+    body.dark-mode .data-table th,
+    body.dark-mode .sheet-section-title { background: #334155; color: #f8fafc; }
+    body.dark-mode .field input,
+    body.dark-mode .field select,
+    body.dark-mode .field textarea,
+    body.dark-mode .appliance-row input[type="number"],
+    body.dark-mode .print-line-field input { background: #0f172a; color: #f8fafc; border-color: #475569; }
+    body.dark-mode .freq-pill { background: #0f172a; color: #e2e8f0; border-color: #475569; }
+
+    /* Always print in clean light mode */
+    @media print {
+      body.dark-mode,
+      body.dark-mode .check-item,
+      body.dark-mode .data-table,
+      body.dark-mode .sheet-preview,
+      body.dark-mode .device-tag { background: #fff !important; color: #000 !important; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); text-decoration: underline; }
+    a:hover { color: var(--primary-dark); }
+
+    /* Custom Brand Top Strip */
+    .brand-strip {
+      background: #020617;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      padding: 7px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand-strip-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-strip a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .brand-strip a:hover { text-decoration: underline; }
+    .brand-edit-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #e2e8f0;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .brand-edit-btn:hover { background: rgba(255,255,255,0.12); }
+
+    /* Brand Editor Panel */
+    .brand-editor {
+      display: none;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 20px;
+      border-bottom: 2px solid var(--primary);
+    }
+    .brand-editor.open { display: block; }
+    .brand-editor-inner { max-width: 1060px; margin: 0 auto; }
+    .brand-editor label { color: #cbd5e1; font-size: 0.82rem; display: block; margin-bottom: 3px; }
+    .brand-editor input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #115e59 100%);
+      color: #ffffff;
+      padding: 22px 20px 18px;
+      border-bottom: 4px solid var(--primary);
+    }
+    .header-inner { max-width: 1060px; margin: 0 auto; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .app-header h1 { margin: 0 0 6px; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #075985; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-dark:hover { background: #0f172a; }
+    .btn-ghost-dark {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,0.2); }
+    .btn-ghost-danger {
+      background: rgba(239,68,68,0.16);
+      color: #fecaca;
+      border-color: rgba(248,113,113,0.45);
+    }
+    .btn-ghost-danger:hover { background: rgba(239,68,68,0.34); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.84rem; }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .progress-track {
+      height: 11px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2dd4bf, #34d399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 0 12px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Main Container */
+    .main-wrap { max-width: 1060px; margin: 22px auto 40px; padding: 0 16px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Print-Only Checklist Header/Footer */
+    .print-only-header, .print-only-footer { display: none; }
+
+    /* Cards & Phases */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .phase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 2px solid var(--border-soft);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .phase-header h2 { margin: 0; font-size: 1.25rem; color: var(--ink); }
+    .phase-sub { color: var(--ink-muted); font-size: 0.9rem; margin: 2px 0 0; }
+    .phase-count {
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+    }
+
+    /* Checklist Items */
+    .check-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-item.done { background: #f0fdf4; border-color: #bbf7d0; }
+    .check-row { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; }
+    .check-row input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-main { flex: 1; min-width: 0; }
+    .check-title { font-weight: 700; font-size: 1rem; cursor: pointer; display: block; }
+    .check-item.done .check-title { text-decoration: line-through; color: var(--ink-muted); }
+    .check-summary { font-size: 0.92rem; color: var(--ink-muted); margin-top: 3px; }
+    .drawer-toggle {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .drawer-toggle:hover { background: var(--accent-light); border-color: var(--accent); }
+    .drawer-body {
+      display: none;
+      border-top: 1px dashed var(--border);
+      background: var(--surface-soft);
+      padding: 16px 18px 18px 46px;
+      font-size: 0.93rem;
+      border-radius: 0 0 8px 8px;
+    }
+    .drawer-body.open { display: block; }
+    .drawer-body h4, .guide-body h4 { margin: 14px 0 6px; font-size: 0.98rem; color: var(--ink); }
+    .drawer-body h4:first-child, .guide-body h4:first-child { margin-top: 0; }
+    .drawer-body ul, .drawer-body ol, .guide-body ul, .guide-body ol { margin: 4px 0 10px; padding-left: 20px; }
+    .drawer-body li, .guide-body li { margin-bottom: 5px; }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0;
+      font-size: 0.91rem;
+    }
+    .callout-warn { border-left-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-ink); }
+    .callout-danger { border-left-color: var(--danger-border); background: var(--danger-bg); color: var(--danger-ink); }
+    .callout-ok { border-left-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-ink); }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.89rem;
+      background: #fff;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-soft);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th { background: #e2e8f0; font-weight: 700; color: var(--ink); }
+
+    /* Forms & Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 70px; resize: vertical; }
+
+    /* Stat Boxes */
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+    .stat-label { font-size: 0.83rem; color: var(--ink-muted); margin-top: 4px; font-weight: 600; }
+
+    /* Appliance calculator list */
+    .appliance-row {
+      display: grid;
+      grid-template-columns: 24px 1fr 86px 104px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+    }
+    .appliance-row:last-child { border-bottom: none; }
+    .appliance-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+    .appliance-meta { font-size: 0.8rem; color: var(--ink-muted); }
+    .appliance-row input[type="number"] {
+      width: 72px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    /* Solar Chain Visual */
+    .solar-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .chain-step {
+      flex: 1 1 150px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+    .chain-arrow { font-weight: 800; color: var(--primary); font-size: 1.2rem; }
+
+    /* Printable Preview Containers */
+    .print-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent-light);
+      border: 1px solid #bae6fd;
+      padding: 13px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    .sheet-preview {
+      background: #fff;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .sheet-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .sheet-title-bar h3 { margin: 0; font-size: 1.22rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .sheet-section-title {
+      background: #e2e8f0;
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 12px 0 8px;
+      border-left: 4px solid #0f766e;
+    }
+    .sheet-footer {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 10px;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Cut-out Device Labels */
+    .tags-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .device-tag {
+      border: 2px dashed #475569;
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fff;
+      position: relative;
+    }
+    .tag-cut-hint {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .device-tag h4 { margin: 0 0 8px; font-size: 1.02rem; border-bottom: 2px solid #0f172a; padding-bottom: 4px; }
+    .freq-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      margin: 2px 2px 2px 0;
+      font-weight: 700;
+    }
+
+    /* Print-friendly fill-in lines */
+    .print-line-field { display: flex; align-items: baseline; gap: 8px; margin-bottom: 7px; font-size: 0.9rem; }
+    .print-line-field strong { white-space: nowrap; font-size: 0.84rem; }
+    .print-line-field input {
+      flex: 1;
+      border: none;
+      border-bottom: 1.5px solid #64748b;
+      padding: 2px 4px;
+      font-size: 0.91rem;
+      font-family: inherit;
+      background: #f8fafc;
+      min-width: 70px;
+    }
+    .print-line-field input:focus { outline: none; border-bottom-color: var(--primary); background: #ecfeff; }
+
+    /* Custom Branded Footer */
+    .app-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 20px;
+      border-top: 3px solid var(--primary);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-footer strong { color: #f8fafc; }
+    .app-footer a { color: #5eead4; text-decoration: none; }
+    .app-footer a:hover { text-decoration: underline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    /* ================= PRINT STYLES ================= */
+    @media print {
+      @page { margin: 0.5in; }
+      body { background: #fff; color: #000; font-size: 10pt; line-height: 1.4; }
+      .brand-strip, .brand-editor, .app-header, .nav-bar, .app-footer, .no-print, .toast { display: none !important; }
+      .main-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .tab-panel { display: none !important; }
+
+      .print-line-field input {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1.5px solid #334155 !important;
+        color: #000 !important;
+        padding: 1px 2px !important;
+        min-height: 17px;
+      }
+      .print-line-field input::placeholder { color: transparent !important; }
+
+      .sheet-section-title, .data-table th {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Mode 1: Fridge Sheet */
+      body.print-fridge #tab-print { display: block !important; }
+      body.print-fridge #hookup-print-area,
+      body.print-fridge #tags-print-area,
+      body.print-fridge .print-toolbar { display: none !important; }
+      body.print-fridge #fridge-print-area { border: 2px solid #000; padding: 12px 16px; margin: 0; box-shadow: none; }
+
+      /* Mode 2: Solar & Inverter Hookup Card */
+      body.print-hookup #tab-print { display: block !important; }
+      body.print-hookup #fridge-print-area,
+      body.print-hookup #tags-print-area,
+      body.print-hookup .print-toolbar { display: none !important; }
+      body.print-hookup #hookup-print-area { border: 2px solid #000; padding: 12px 16px; margin: 0; box-shadow: none; }
+
+      /* Mode 3: Cut-Out Device Labels */
+      body.print-tags #tab-print { display: block !important; }
+      body.print-tags #fridge-print-area,
+      body.print-tags #hookup-print-area,
+      body.print-tags .print-toolbar { display: none !important; }
+      body.print-tags .tags-grid { display: block; }
+      body.print-tags .device-tag { page-break-inside: avoid; margin-bottom: 14px; border: 2px dashed #000; }
+
+      /* Mode 4 & 5: Checklist Compact OR Full Workbook */
+      body.print-checklist #tab-checklist,
+      body.print-checklist-full #tab-checklist { display: block !important; }
+
+      body.print-checklist .print-only-header,
+      body.print-checklist-full .print-only-header {
+        display: block !important;
+        border-bottom: 3px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+      body.print-checklist .print-only-footer,
+      body.print-checklist-full .print-only-footer {
+        display: flex !important;
+        justify-content: space-between;
+        border-top: 1px solid #94a3b8;
+        padding-top: 6px;
+        margin-top: 10px;
+        font-size: 8.5pt;
+        color: #475569;
+      }
+
+      body.print-checklist .drawer-toggle,
+      body.print-checklist-full .drawer-toggle { display: none !important; }
+
+      body.print-checklist .drawer-body { display: none !important; }
+      body.print-checklist-full .drawer-body {
+        display: block !important;
+        background: #fff !important;
+        border-top: 1px dotted #94a3b8;
+        padding: 8px 10px 10px 30px !important;
+        font-size: 9pt;
+      }
+      body.print-checklist-full .drawer-body button { display: none !important; }
+
+      body.print-checklist .card,
+      body.print-checklist-full .card {
+        box-shadow: none !important;
+        border: 1.5px solid #334155 !important;
+        padding: 10px 12px !important;
+        margin-bottom: 12px !important;
+      }
+      body.print-checklist .card { page-break-inside: avoid; }
+      body.print-checklist-full .check-item { page-break-inside: avoid; }
+
+      body.print-checklist .phase-header,
+      body.print-checklist-full .phase-header {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 6px 10px !important;
+        margin: -10px -12px 8px -12px !important;
+        border-bottom: 1.5px solid #334155 !important;
+      }
+      body.print-checklist .phase-header h2,
+      body.print-checklist-full .phase-header h2 { font-size: 11.5pt; }
+      body.print-checklist .phase-sub,
+      body.print-checklist-full .phase-sub { font-size: 8.5pt; color: #334155; }
+
+      body.print-checklist .check-item,
+      body.print-checklist-full .check-item {
+        border: none !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        margin-bottom: 3px !important;
+        background: #fff !important;
+      }
+      body.print-checklist .check-item:last-child,
+      body.print-checklist-full .check-item:last-child { border-bottom: none !important; }
+
+      body.print-checklist .check-row,
+      body.print-checklist-full .check-row { padding: 5px 4px !important; gap: 10px; }
+
+      body.print-checklist .check-row input[type="checkbox"],
+      body.print-checklist-full .check-row input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.print-checklist .check-title,
+      body.print-checklist-full .check-title { font-size: 10pt; color: #000 !important; }
+      body.print-checklist .check-summary,
+      body.print-checklist-full .check-summary { font-size: 8.8pt; color: #334155 !important; }
+    }
+
+    @media (max-width: 640px) {
+      .drawer-body { padding-left: 16px; }
+      .appliance-row { grid-template-columns: 22px 1fr 72px; }
+      .appliance-row .hide-sm { display: none; }
+      .chain-arrow { display: none; }
+    }
+    /* ================= MOBILE & SMALL TABLET POLISH ================= */
+    @media screen and (max-width: 768px) {
+      /* 1. Prevent iOS Safari auto-zoom when tapping inputs */
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+
+      /* 2. Make wide comparison tables smoothly swipeable on phones */
+      .data-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* 3. Stack "How to do this" button cleanly below checklist text */
+      .check-row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .drawer-toggle {
+        width: 100%;
+        margin-top: 4px;
+        padding: 9px 12px;
+        text-align: center;
+      }
+      .drawer-body {
+        padding: 14px;
+      }
+
+      /* 4. Keep BOTH Qty and Hrs/Day visible & editable in Calculator */
+      .appliance-row {
+        grid-template-columns: 24px 1fr 58px 58px !important;
+        gap: 6px;
+        padding: 9px 8px;
+      }
+      .appliance-row .hide-sm {
+        display: block !important;
+      }
+      .appliance-row input[type="number"] {
+        width: 100% !important;
+        padding: 6px 4px;
+        text-align: center;
+      }
+
+      /* 5. Stack printable form labels above input lines for easy thumb typing */
+      .print-line-field {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        margin-bottom: 10px;
+      }
+      .print-line-field input {
+        padding: 6px 8px;
+      }
+
+      /* Bigger tap targets for header buttons & tabs */
+      .app-header { padding: 18px 14px; }
+      .app-header h1 { font-size: 1.35rem; }
+      .header-actions .btn { flex: 1 1 auto; padding: 9px 10px; }
+      .tab-btn { padding: 12px 14px; font-size: 0.9rem; }
+      .card { padding: 16px 14px; }
+    }
+
+    @media screen and (max-width: 520px) {
+      .grid-2, .grid-3, .grid-4, .tags-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM BRANDING TOP STRIP -->
+  <div class="brand-strip">
+    <div class="brand-strip-inner">
+      <div>
+        <strong id="brandHeaderName">Ken Gleed Preparedness Tools</strong> &bull;
+        <span id="brandHeaderTagline">Practical, Zero-Cloud Tools Built to Help</span> &bull;
+        <a id="brandHeaderLink" href="https://kengleed.com" target="_blank" rel="noopener">kengleed.com</a>
+      </div>
+      <button class="brand-edit-btn" onclick="toggleBrandEditor()">&#9998; Customize Branding</button>
+    </div>
+  </div>
+
+  <!-- INLINE BRANDING CUSTOMIZER -->
+  <div class="brand-editor" id="brandEditor">
+    <div class="brand-editor-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>Customize Header, Footer &amp; Printed Sheet Branding (Saves Locally)</strong>
+        <button class="brand-edit-btn" onclick="toggleBrandEditor()">Close &#10005;</button>
+      </div>
+      <div class="grid-4">
+        <div><label for="inBrandName">Brand / Creator Name</label><input type="text" id="inBrandName" oninput="updateBranding()" /></div>
+        <div><label for="inBrandTag">Header Tagline</label><input type="text" id="inBrandTag" oninput="updateBranding()" /></div>
+        <div><label for="inBrandUrl">Website URL</label><input type="text" id="inBrandUrl" oninput="updateBranding()" /></div>
+        <div><label for="inBrandFoot">Footer Note</label><input type="text" id="inBrandFoot" oninput="updateBranding()" /></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1>72-Hour Cyber &amp; Disaster Readiness Kit</h1>
+          <span class="privacy-pill">&#128274; 100% Offline &bull; Zero Sign-In &bull; Zero Tracking &bull; Saves Locally</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost-dark btn-sm" id="darkModeBtn" onclick="toggleDarkMode()">&#127769; Dark Mode</button>
+          <button class="btn btn-ghost-dark btn-sm" onclick="exportBackup()">&#11015; Save Backup (.json)</button>
+          <button class="btn btn-ghost-dark btn-sm" onclick="document.getElementById('importFile').click()">&#11014; Load Backup</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+          <button class="btn btn-ghost-danger btn-sm" onclick="resetAllData()">&#8634; Reset All</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0 of 18 tasks completed</span>
+          <span id="progressPct">0% Ready</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="tab-btn active" onclick="switchTab('tab-checklist', this)">1. Readiness Checklist</button>
+      <button class="tab-btn" onclick="switchTab('tab-calc', this)">2. Supply, Power &amp; Solar Calculator</button>
+      <button class="tab-btn" onclick="switchTab('tab-print', this)">3. Printable Sheets &amp; Labels</button>
+      <button class="tab-btn" onclick="switchTab('tab-diy', this)">4. Car Battery, Inverter &amp; Solar Guide</button>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+
+    <!-- ==================== TAB 1: CHECKLIST ==================== -->
+    <section id="tab-checklist" class="tab-panel active">
+
+      <!-- Dedicated Print-Only Header for Checklist -->
+      <div class="print-only-header">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <h1 style="margin:0; font-size:16pt; text-transform:uppercase; letter-spacing:0.02em;">72-Hour Cyber &amp; Disaster Readiness Checklist</h1>
+          <span style="font-size:9pt; font-weight:700;" id="printProgressSnap"></span>
+        </div>
+        <div style="font-size:9pt; color:#334155; margin-top:4px; display:flex; justify-content:space-between;">
+          <span>Household: ____________________________________</span>
+          <span class="print-brand-mark"></span>
+        </div>
+      </div>
+
+      <!-- Checklist Print Toolbar (Screen Only) -->
+      <div class="print-toolbar no-print">
+        <div>
+          <strong>Interactive or Printable Checklist</strong><br>
+          <span style="font-size:0.88rem; color:var(--ink-muted);">Click <strong>"How to do this &#9662;"</strong> on any step for detailed instructions, or print a clean paper copy below.</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="triggerPrint('print-checklist')">&#128424; Print Compact Checklist (2 Pages)</button>
+          <button class="btn btn-dark btn-sm" onclick="triggerPrint('print-checklist-full')">&#128214; Print Full Checklist + Guides</button>
+        </div>
+      </div>
+
+      <!-- PHASE 1 -->
+      <div class="card" data-phase="1">
+        <div class="phase-header">
+          <div>
+            <h2>Phase 1: Digital Lockdown (Do This First)</h2>
+            <p class="phase-sub">Prevent account takeovers, survive cell-network outages, and keep key files accessible without the cloud.</p>
+          </div>
+          <span class="phase-count" id="phase-count-1">0 / 6</span>
+        </div>
+
+        <div class="check-item" id="item-p1-1">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p1-1" onchange="toggleCheck('p1-1')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p1-1">Switch Critical Accounts to an Authenticator App (Not Text Messages)</label>
+              <div class="check-summary">Move email, banking, and primary cloud logins off SMS codes. Authenticator apps generate codes offline even if cell towers fail.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p1-1', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p1-1">
+            <h4>Step-by-Step Setup (~5 Minutes per Account)</h4>
+            <ol>
+              <li><strong>Pick a free Authenticator App:</strong> <strong>Apple Passwords</strong> (built into iPhone/Mac), <strong>Google Authenticator</strong>, <strong>Microsoft Authenticator</strong>, or <strong>2FAS</strong>.</li>
+              <li><strong>Secure your email first</strong> (Google, Apple, Microsoft, Yahoo) — anyone who controls your email can reset all other passwords.</li>
+              <li>Go to <em>Account Settings &rarr; Security &rarr; 2-Step Verification (MFA) &rarr; Authenticator App</em>, tap <strong>+</strong> in your app, scan the QR code, and confirm the 6-digit code.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p1-2">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p1-2" onchange="toggleCheck('p1-2')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p1-2">Print Your One-Time Backup &amp; Recovery Codes</label>
+              <div class="check-summary">If your phone breaks or is lost during an outage, printed backup codes are your master key back into your accounts.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p1-2', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p1-2">
+            <ul>
+              <li><strong>Google:</strong> <a href="https://myaccount.google.com/security" target="_blank" rel="noopener">myaccount.google.com/security</a> &rarr; <em>2-Step Verification &rarr; Backup codes</em>.</li>
+              <li><strong>Apple ID:</strong> <em>Settings &rarr; [Your Name] &rarr; Sign-In &amp; Security &rarr; Recovery Key</em>.</li>
+              <li><strong>Microsoft:</strong> <a href="https://account.microsoft.com/security" target="_blank" rel="noopener">account.microsoft.com/security</a> &rarr; <em>Advanced security options &rarr; Recovery code</em>.</li>
+              <li><strong>Storage Rule:</strong> Keep printed backup codes in a locked, waterproof/fire-resistant pouch or safe—never on your fridge.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p1-3">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p1-3" onchange="toggleCheck('p1-3')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p1-3">Lock Down Passwords &amp; Turn On Automatic Software Updates</label>
+              <div class="check-summary">Ensure every critical account has a unique password and your devices automatically patch security holes.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p1-3', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p1-3">
+            <h4>Browser Password Managers vs. Free Dedicated Options</h4>
+            <table class="data-table">
+              <thead><tr><th>Option</th><th>Cost</th><th>Pros</th><th>Watch-Outs</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Browser Built-In</strong> (Chrome, Edge, Safari)</td><td>Free</td><td>Zero setup; syncs across your browser.</td><td>Locks you into one browser; targeted by "infostealer" malware; harder emergency export.</td></tr>
+                <tr><td><strong>Bitwarden</strong> (<a href="https://bitwarden.com" target="_blank" rel="noopener">bitwarden.com</a>)</td><td>Free (Pro ~$10/yr)</td><td>Open-source, works on all phones/browsers; separate Master Password; easy local backup.</td><td>10-minute initial install.</td></tr>
+                <tr><td><strong>Apple Passwords</strong></td><td>Free</td><td>Built into iPhone/Mac + Windows extension; built-in 2FA codes.</td><td>Not available on Android.</td></tr>
+                <tr><td><strong>KeePassXC</strong> (<a href="https://keepassxc.org" target="_blank" rel="noopener">keepassxc.org</a>)</td><td>Free</td><td><strong>100% Offline:</strong> Encrypted vault lives as one local file on your PC or USB drive.</td><td>Manual multi-device syncing.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p1-4">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p1-4" onchange="toggleCheck('p1-4')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p1-4">Create an "Air-Gapped" Offline Backup Drive</label>
+              <div class="check-summary">Copy essential records and family photos to an external USB drive, encrypt it, and unplug it so ransomware or cloud outages cannot touch it.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p1-4', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p1-4">
+            <ol>
+              <li>Copy tax returns, deeds, titles, wills/trusts, insurance PDFs, ID scans, and irreplaceable photos.</li>
+              <li><strong>Encrypt:</strong> Windows BitLocker (or free <a href="https://veracrypt.fr" target="_blank" rel="noopener">VeraCrypt</a>) / Mac Disk Utility <em>APFS (Encrypted)</em>.</li>
+              <li>Safely eject and <strong>physically unplug</strong>. Store in your Tier 2 safe/pouch; update every 3–6 months.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p1-5">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p1-5" onchange="toggleCheck('p1-5')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p1-5">Freeze Your Credit at All Three Bureaus (100% Free)</label>
+              <div class="check-summary">Blocks criminals from opening loans or credit cards in your name during a data breach. Does not hurt your credit score.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p1-5', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p1-5">
+            <ul>
+              <li><strong>Equifax:</strong> <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener">equifax.com/personal/credit-report-services/credit-freeze/</a> &bull; <strong>888-298-0045</strong></li>
+              <li><strong>Experian:</strong> <a href="https://www.experian.com/help/credit-freeze/" target="_blank" rel="noopener">experian.com/help/credit-freeze/</a> &bull; <strong>888-397-3742</strong></li>
+              <li><strong>TransUnion:</strong> <a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener">transunion.com/credit-freeze</a> &bull; <strong>800-916-8800</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p1-6">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p1-6" onchange="toggleCheck('p1-6')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p1-6">Harden Your Home Wi-Fi Router</label>
+              <div class="check-summary">Change the factory admin password, verify modern encryption, and record your ISP support details on paper.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p1-6', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p1-6">
+            <ol>
+              <li>Log into your router's Admin IP (sticker on bottom, usually <code>192.168.1.1</code>) or router phone app.</li>
+              <li>Change the <strong>Router Admin Password</strong>, confirm <strong>WPA2-AES/WPA3</strong>, turn <strong>Remote Management OFF</strong>, and enable auto firmware updates.</li>
+              <li>Print the <strong>Router Label</strong> in Tab 3 and stick it near your router.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="card" data-phase="2">
+        <div class="phase-header">
+          <div>
+            <h2>Phase 2: Offline Finances &amp; Essential Records</h2>
+            <p class="phase-sub">When payment networks or banking apps drop, cash and paper directories keep your household moving.</p>
+          </div>
+          <span class="phase-count" id="phase-count-2">0 / 4</span>
+        </div>
+
+        <div class="check-item" id="item-p2-1">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p2-1" onchange="toggleCheck('p2-1')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p2-1">Keep 3+ Days of Cash in Small Bills</label>
+              <div class="check-summary">Keep $1s, $5s, $10s, and $20s on hand—stores without working registers rarely have change for $100s.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p2-1', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p2-1">
+            <p><strong>Example $300 mix:</strong> Eight $20s ($160), Eight $10s ($80), Eight $5s ($40), Twenty $1s ($20). Store in an opaque envelope in your Tier 2 home safe.</p>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p2-2">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p2-2" onchange="toggleCheck('p2-2')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p2-2">Build &amp; Print Your Contact and Account Directory</label>
+              <div class="check-summary">Audit your accounts in 15 minutes and organize them using the 2-Tier Storage Rule.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p2-2', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p2-2">
+            <ol>
+              <li><strong>15-Minute Audit:</strong> Scan 12 months of bank/card statements, search your email for <code>statement</code>, <code>policy</code>, <code>renewal</code>, and <code>autopay</code>, and copy key numbers from your phone's Favorites.</li>
+              <li><strong>Tier 1 (Fridge Sheet — Tab 3):</strong> Contacts, doctors, utility shutoffs, safe word—<em>no passwords or SSNs</em>.</li>
+              <li><strong>Tier 2 (Vault/Pouch):</strong> IDs, cash, backup codes, encrypted USB—make sure a trusted family member knows where it is.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p2-3">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p2-3" onchange="toggleCheck('p2-3')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p2-3">Print Copies of IDs, Insurance Cards &amp; Prescription Lists</label>
+              <div class="check-summary">Paper copies speed up pharmacy refills, hotel check-ins, and claims if portals are offline.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p2-3', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p2-3">
+            <p>Photocopy front &amp; back of driver's licenses, passports, and health/auto/home insurance cards, plus a typed list of medications, dosages, doctors, and pharmacy phone numbers.</p>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p2-4">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p2-4" onchange="toggleCheck('p2-4')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p2-4">Download Offline Maps on Your Phone + Keep a Paper Road Map</label>
+              <div class="check-summary">GPS satellites still work without cell data, but map tiles won't load unless downloaded ahead of time.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p2-4', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p2-4">
+            <ul>
+              <li><strong>Google Maps:</strong> <em>Profile &rarr; Offline maps &rarr; Select your own map &rarr; Download</em>.</li>
+              <li><strong>Apple Maps:</strong> <em>Profile &rarr; Offline Maps &rarr; Download New Map</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="card" data-phase="3">
+        <div class="phase-header">
+          <div>
+            <h2>Phase 3: 72-Hour Physical, Medical &amp; Power Essentials</h2>
+            <p class="phase-sub">Keep water, food, medical devices (CPAP/Oxygen), backup power, solar, and news running if utilities go offline.</p>
+          </div>
+          <span class="phase-count" id="phase-count-3">0 / 6</span>
+        </div>
+
+        <div class="check-item" id="item-p3-1">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p3-1" onchange="toggleCheck('p3-1')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p3-1">Store Emergency Drinking Water (1+ Gallon per Person per Day)</label>
+              <div class="check-summary">Minimum 3 gallons per person for 72 hours, plus extra for pets, cooking, and distilled water for CPAPs.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p3-1', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p3-1">
+            <p>Store factory-sealed 1-gallon jugs or heavy 5-gallon food-grade containers off bare concrete and rotate annually. Fill a clean bathtub or WaterBOB before major storms.</p>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p3-2">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p3-2" onchange="toggleCheck('p3-2')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p3-2">Stock 3+ Days of No-Cook Food &amp; a Manual Can Opener</label>
+              <div class="check-summary">Non-perishable foods your family actually eats that need zero electricity to prepare.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p3-2', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p3-2">
+            <p>Canned soups/chili, tuna/chicken pouches, peanut butter, nuts, crackers, granola bars, shelf-stable milk, canned fruit, paper plates, and a <strong>manual can opener</strong>.</p>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p3-3">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p3-3" onchange="toggleCheck('p3-3')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p3-3">Medications, CPAP &amp; Oxygen Concentrator Backup Plan</label>
+              <div class="check-summary">Maintain a 7-day prescription buffer and plan exact backup power for CPAP and oxygen equipment.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p3-3', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p3-3">
+            <h4>CPAP (72 Hours / 3 Nights &times; 8 Hours)</h4>
+            <table class="data-table">
+              <thead><tr><th>CPAP Setup Mode</th><th>Typical Draw</th><th>1 Person (3 Nights)</th><th>2 People (3 Nights)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Standard Wall AC</strong> (Heater &amp; Tube ON)</td><td>~53–56 W</td><td>~1,300–1,350 Wh</td><td>~2,600–2,700 Wh</td></tr>
+                <tr><td><strong>Blackout Saver</strong> (Heater OFF + <strong>12V DC Cord</strong>)</td><td>~11–15 W</td><td>~270–360 Wh</td><td><strong>~540–720 Wh</strong> (Fits on one 1,000 Wh station!)</td></tr>
+              </tbody>
+            </table>
+            <h4>Oxygen Concentrator Reality Check</h4>
+            <table class="data-table">
+              <thead><tr><th>Oxygen Machine Type</th><th>Typical Draw</th><th>24-Hour Energy</th><th>Runtime on 1,000 Wh Battery</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Portable (POC)</strong> (Pulse-dose)</td><td>~40–120 W</td><td>~1,400–2,880 Wh</td><td><strong>~8 to 14 hours</strong></td></tr>
+                <tr><td><strong>Home Stationary (5L Continuous)</strong></td><td>~280–350 W</td><td><strong>~7,200–8,400 Wh</strong></td><td><strong>Only ~2 to 2.5 hours</strong> (Bridge only!)</td></tr>
+                <tr><td><strong>Home High-Flow (10L Continuous)</strong></td><td>~500–600 W</td><td><strong>~12,000–14,400 Wh</strong></td><td><strong>Only ~1.3 to 1.6 hours</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="callout callout-danger"><strong>Life-Safety:</strong> Stationary oxygen users must maintain physician-prescribed <strong>backup compressed oxygen cylinders</strong>, use Pure Sine Wave power, and register on their electric utility's Medical Priority List.</div>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p3-4">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p3-4" onchange="toggleCheck('p3-4')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p3-4">Set Up Backup Power (Power Station, Generator, Car Inverter &amp;/or Solar)</label>
+              <div class="check-summary">Top 5 Power Stations, Top 5 Generators, plus full DIY 12V Battery, Inverter &amp; Solar guides.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p3-4', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p3-4">
+            <h4>Top 5 Best-Value Portable Battery Power Stations (LiFePO4)</h4>
+            <table class="data-table">
+              <thead><tr><th>Model</th><th>Capacity / Output</th><th>Best For</th></tr></thead>
+              <tbody>
+                <tr><td><strong>EcoFlow RIVER 520 Gen4</strong></td><td>512 Wh / 500 W</td><td>Compact (~10 lb) starter for phones, lamps, laptops &amp; Wi-Fi.</td></tr>
+                <tr><td><strong>BLUETTI AC70</strong></td><td>768 Wh / 1,000 W</td><td>Mid-size value with fast 1.5-hour wall recharge.</td></tr>
+                <tr><td><strong>EcoFlow DELTA 3</strong></td><td>1,024 Wh / 1,800 W</td><td>Fast-charging workhorse; runs 2 CPAPs (DC) for 3 nights or cycles a fridge.</td></tr>
+                <tr><td><strong>Jackery Explorer 1000 v2</strong></td><td>1,070 Wh / 1,500 W</td><td>Ultra-simple, beginner-friendly display and reliable LFP build.</td></tr>
+                <tr><td><strong>Anker SOLIX C1000 Gen 2</strong></td><td>1,024 Wh / 2,000 W</td><td>Top all-around 1kWh pick: huge 2,000W output, fast recharge, strong US support.</td></tr>
+              </tbody>
+            </table>
+
+            <h4>Top 5 Best-Value Portable Generators (Outdoor-Only!)</h4>
+            <table class="data-table">
+              <thead><tr><th>Model</th><th>Running / Starting</th><th>Fuel &amp; Best Use</th></tr></thead>
+              <tbody>
+                <tr><td><strong>WEN 56432i Inverter</strong></td><td>3,600 W / 4,500 W</td><td>Gas (Quiet Pure Sine). Lightweight (53 lb), safe for electronics.</td></tr>
+                <tr><td><strong>Cummins Onan P4500i</strong></td><td>3,700 W / 4,500 W</td><td>Gas (Whisper-quiet 52 dBA Inverter). Remote start, up to 18-hr runtime.</td></tr>
+                <tr><td><strong>Generac GP7500E DF</strong></td><td>7,500 W / 9,400 W</td><td>Dual-Fuel (Gas/Propane). Electric start + COsense auto-shutoff.</td></tr>
+                <tr><td><strong>Westinghouse WGen9500DF</strong></td><td>9,500 W / 12,500 W</td><td>Dual-Fuel (Gas/Propane). Remote start, transfer-switch ready.</td></tr>
+                <tr><td><strong>Westinghouse WGen9500TFc</strong></td><td>9,500 W / 12,500 W</td><td><strong>Tri-Fuel</strong> (Gas / Propane / Home Natural Gas) + CO sensor.</td></tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('tab-calc', document.querySelectorAll('.tab-btn')[1])">Open Power &amp; Solar Calculator &rarr;</button>
+              <button class="btn btn-accent btn-sm" onclick="switchTab('tab-diy', document.querySelectorAll('.tab-btn')[3])">Open Car Battery, Inverter &amp; Solar Guide &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p3-5">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p3-5" onchange="toggleCheck('p3-5')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p3-5">Flashlights, Spare Batteries &amp; an AM/FM NOAA Weather Radio</label>
+              <div class="check-summary">NOAA Weather Radio and local AM stations remain the official public alert lifeline when internet and cell towers drop.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p3-5', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p3-5">
+            <p><strong>Proven Crank Radios:</strong> <strong>Midland ER210</strong> (~$50–$60) or <strong>Midland ER310</strong> (~$75–$85, also runs on 6 AA batteries). Find your local NOAA station at <a href="https://www.weather.gov/nwr/station_listing" target="_blank" rel="noopener">weather.gov/nwr/station_listing</a> and print the <strong>Emergency Radio Label</strong> in Tab 3.</p>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p3-6">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p3-6" onchange="toggleCheck('p3-6')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p3-6">Verify Battery-Backed Carbon Monoxide (CO) Detectors &amp; Safety Rules</label>
+              <div class="check-summary">CO poisoning is the #1 preventable fatality during power outages. Test detectors on every level of your home.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p3-6', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p3-6">
+            <p>Run gas generators and idling vehicles <strong>at least 20 feet outdoors</strong> away from doors, windows, and garages (never in an open garage). Never burn charcoal or camp stoves indoors.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="card" data-phase="4">
+        <div class="phase-header">
+          <div>
+            <h2>Phase 4: Family Comms &amp; The "Unplug" Drill</h2>
+            <p class="phase-sub">Defeat AI voice-cloning scams and verify your plan actually works before you ever need it.</p>
+          </div>
+          <span class="phase-count" id="phase-count-4">0 / 2</span>
+        </div>
+
+        <div class="check-item" id="item-p4-1">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p4-1" onchange="toggleCheck('p4-1')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p4-1">Set a Family Safe Word, Out-of-Area Contact &amp; Meeting Spot</label>
+              <div class="check-summary">Defeat AI voice-cloning scams and establish one out-of-state contact everyone texts if local towers jam.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p4-1', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p4-1">
+            <p>Agree on your <strong>Family Safe Word</strong> in person (never by text/email). If a panicked voice calls asking for money and doesn't know the safe word, hang up immediately. Pick one out-of-state relative everyone texts "OK" to during local outages.</p>
+          </div>
+        </div>
+
+        <div class="check-item" id="item-p4-2">
+          <div class="check-row">
+            <input type="checkbox" id="chk-p4-2" onchange="toggleCheck('p4-2')" />
+            <div class="check-main">
+              <label class="check-title" for="chk-p4-2">Run a 2-Hour Saturday "Network Out" Drill</label>
+              <div class="check-summary">Unplug Wi-Fi and switch phones to Airplane Mode for 2 hours to test your paper records, offline maps, radio, and backup power.</div>
+            </div>
+            <button class="drawer-toggle" onclick="toggleDrawer('drw-p4-2', this)">How to do this &#9662;</button>
+          </div>
+          <div class="drawer-body" id="drw-p4-2">
+            <div class="field">
+              <label for="drillNotes">Gaps We Discovered During Our Drill (Saves Locally):</label>
+              <textarea id="drillNotes" placeholder="e.g., Need 12V DC cord for CPAP, need to test boxed solar panels in daylight..." oninput="saveState()"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Print-Only Footer for Checklist -->
+      <div class="print-only-footer">
+        <span>100% Offline &amp; Private Readiness Checklist</span>
+        <span class="print-brand-mark"></span>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CALCULATOR ==================== -->
+    <section id="tab-calc" class="tab-panel">
+
+      <div class="card">
+        <div class="phase-header">
+          <div>
+            <h2>Household 72-Hour Supply Calculator</h2>
+            <p class="phase-sub">Instant targets for drinking water, no-cook meals, and emergency cash.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="field"><label for="calcAdults">Adults</label><input type="number" id="calcAdults" min="1" max="20" value="2" oninput="recalcAll()" /></div>
+          <div class="field"><label for="calcKids">Children</label><input type="number" id="calcKids" min="0" max="20" value="0" oninput="recalcAll()" /></div>
+          <div class="field"><label for="calcPets">Pets</label><input type="number" id="calcPets" min="0" max="20" value="0" oninput="recalcAll()" /></div>
+          <div class="field">
+            <label for="calcDays">Target Days</label>
+            <select id="calcDays" onchange="recalcAll()">
+              <option value="3" selected>3 Days (72 Hours)</option>
+              <option value="7">7 Days (1 Week)</option>
+              <option value="14">14 Days (2 Weeks)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:10px;">
+          <div class="stat-box"><div class="stat-num" id="outWater">6 gal</div><div class="stat-label">Minimum Drinking Water</div></div>
+          <div class="stat-box"><div class="stat-num" id="outMeals">18 meals</div><div class="stat-label">No-Cook Meals Needed</div></div>
+          <div class="stat-box"><div class="stat-num" id="outCash">$300</div><div class="stat-label">Suggested Small-Bill Cash</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="phase-header">
+          <div>
+            <h2>Power Basics in Plain English</h2>
+            <p class="phase-sub">The 3 terms you need to size a battery, car inverter, solar kit, or generator.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="callout" style="margin:0;"><strong>Watt (W) = Hose Flow Speed</strong><br>Power a device pulls <em>right now</em> (60" LED TV &asymp; 110W; furnace fan &asymp; 650W).</div>
+          <div class="callout" style="margin:0;"><strong>Watt-Hour (Wh) = Bucket Size</strong><br>Total energy stored. Multiply a power station's Wh by <strong>0.85</strong> for usable power.</div>
+          <div class="callout callout-warn" style="margin:0;"><strong>Running vs. Starting Watts</strong><br>Motors (fridges, freezers, pumps) pull a 1–2 sec <strong>Starting Surge</strong> of 2&times;–3&times; normal watts.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="phase-header">
+          <div>
+            <h2>Generator, Battery, 12V Car/Deep-Cycle &amp; Solar Calculator</h2>
+            <p class="phase-sub">Check what you want to run, enter your gear below (optional), and see exact headroom, runtime &amp; solar harvest.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="background:var(--surface-soft); padding:14px; border-radius:8px; border:1px solid var(--border-soft); margin-bottom:14px;">
+          <div>
+            <div class="field">
+              <label for="userGenWatts">Generator Running Watts (optional):</label>
+              <input type="number" id="userGenWatts" placeholder="e.g. 8000 (leave blank for recommendation)" min="0" step="100" oninput="recalcAll()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="userBattWh">Portable Power Station Capacity in Wh (optional):</label>
+              <input type="number" id="userBattWh" placeholder="e.g. 1024" min="0" step="50" oninput="recalcAll()" />
+            </div>
+          </div>
+          <div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="field">
+                <label for="userDiyAh">12V Car or Deep-Cycle Battery (Ah):</label>
+                <input type="number" id="userDiyAh" placeholder="e.g. 100 (or 60 for car)" min="0" step="10" oninput="recalcAll()" />
+              </div>
+              <div class="field">
+                <label for="userDiyType">12V Battery Type:</label>
+                <select id="userDiyType" onchange="recalcAll()">
+                  <option value="lifepo4">Deep-Cycle LiFePO4 (85% usable)</option>
+                  <option value="agm">Deep-Cycle Lead-Acid / AGM (50% usable)</option>
+                  <option value="car">Regular Car Starter Battery (~20% safe engine-off)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-3" style="gap:8px;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="userSolarWatts">Solar Panels (Total W):</label>
+                <input type="number" id="userSolarWatts" placeholder="e.g. 100" min="0" step="15" oninput="recalcAll()" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="userSunHours">Sun / Season:</label>
+                <select id="userSunHours" onchange="recalcAll()">
+                  <option value="2.0">Winter / Cloudy (~2h)</option>
+                  <option value="3.5" selected>Spring / Fall (~3.5h)</option>
+                  <option value="5.0">Clear Summer (~5h)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="userSolarCtrl">Controller:</label>
+                <select id="userSolarCtrl" onchange="recalcAll()">
+                  <option value="0.75" selected>MPPT / Station</option>
+                  <option value="0.65">Older PWM Kit</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border-soft); border-radius:8px; overflow:hidden; margin-bottom:16px;">
+          <div class="appliance-row" style="background:#e2e8f0; font-weight:700; font-size:0.84rem;">
+            <span></span>
+            <span>Device / Appliance</span>
+            <span>Qty</span>
+            <span class="hide-sm">Hrs / Day</span>
+          </div>
+          <div id="applianceList"></div>
+        </div>
+
+        <div class="grid-4">
+          <div class="stat-box"><div class="stat-num" id="outRunW">0 W</div><div class="stat-label">Total Running Watts</div></div>
+          <div class="stat-box"><div class="stat-num" id="outSurgeW">0 W</div><div class="stat-label">Peak Starting Surge</div></div>
+          <div class="stat-box"><div class="stat-num" id="outDailyWh">0 Wh</div><div class="stat-label">Daily Energy (24h)</div></div>
+          <div class="stat-box"><div class="stat-num" id="outSolarWh">0 Wh</div><div class="stat-label">Daily Solar Harvest</div></div>
+        </div>
+
+        <div id="genFeedback" class="callout" style="margin-top:14px;"></div>
+        <div id="cordFeedback" class="callout callout-warn" style="display:none;"></div>
+        <div id="battFeedback" class="callout" style="margin-top:10px;"></div>
+        <div id="carBattWarn" class="callout callout-warn" style="display:none;"></div>
+        <div id="solarFeedback" class="callout" style="margin-top:10px;"></div>
+        <div id="medFeedback" class="callout callout-danger" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PRINTABLE SHEETS & LABELS ==================== -->
+    <section id="tab-print" class="tab-panel">
+
+      <div class="print-toolbar no-print">
+        <div>
+          <strong>Type now OR hand-write later!</strong><br>
+          <span style="font-size:0.88rem; color:var(--ink-muted);">Any box you leave blank automatically prints as a crisp handwriting line. Nothing ever leaves your browser.</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="triggerPrint('print-fridge')">&#128424; Print Fridge Sheet</button>
+          <button class="btn btn-dark btn-sm" onclick="triggerPrint('print-hookup')">&#9728; Print Solar/Inverter Card</button>
+          <button class="btn btn-accent btn-sm" onclick="triggerPrint('print-tags')">&#9986; Print All 5 Cut-Out Labels</button>
+        </div>
+      </div>
+
+      <!-- 1. 1-PAGE FRIDGE SHEET -->
+      <div id="fridge-print-area" class="sheet-preview">
+        <div class="sheet-title-bar">
+          <h3>&#128680; Household Emergency Fridge Sheet</h3>
+          <span style="font-size:0.8rem; font-weight:700; color:#475569;">TIER 1 &bull; NO PASSWORDS OR SSNs</span>
+        </div>
+
+        <div class="grid-2" style="gap:10px;">
+          <div class="print-line-field"><strong>Household / Address:</strong> <input type="text" data-print="fr_addr" placeholder="Type address or leave blank to hand-write" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Family Safe Word:</strong> <input type="text" data-print="fr_safeword" placeholder="Optional: leave blank &amp; write by hand" oninput="saveState()" /></div>
+        </div>
+
+        <div class="sheet-section-title">1. Family, Neighbors &amp; Out-of-Area Check-In</div>
+        <div class="grid-2" style="gap:8px;">
+          <div class="print-line-field"><strong>Family 1:</strong> <input type="text" data-print="fr_c1" placeholder="Name &amp; Phone" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Family 2:</strong> <input type="text" data-print="fr_c2" placeholder="Name &amp; Phone" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Neighbor:</strong> <input type="text" data-print="fr_c3" placeholder="Name &amp; Phone" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Out-of-State Contact:</strong> <input type="text" data-print="fr_oos" placeholder="Name &amp; Phone (Text 'OK' here)" oninput="saveState()" /></div>
+        </div>
+        <div class="grid-2" style="gap:8px;">
+          <div class="print-line-field"><strong>Local Meeting Spot:</strong> <input type="text" data-print="fr_meet1" placeholder="e.g., Mailbox / Corner Park" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Backup Meeting Spot:</strong> <input type="text" data-print="fr_meet2" placeholder="e.g., Library / School Parking Lot" oninput="saveState()" /></div>
+        </div>
+
+        <div class="sheet-section-title">2. Medical, Pharmacy &amp; Equipment Support</div>
+        <div class="grid-2" style="gap:8px;">
+          <div class="print-line-field"><strong>Primary Doctor:</strong> <input type="text" data-print="fr_doc" placeholder="Name &amp; Phone" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Pharmacy:</strong> <input type="text" data-print="fr_pharm" placeholder="Name &amp; Phone" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>CPAP / Oxygen Supplier:</strong> <input type="text" data-print="fr_dme" placeholder="Company &amp; 24-hr Phone" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Nearest Hospital / ER:</strong> <input type="text" data-print="fr_hosp" placeholder="Name &amp; Cross Streets" oninput="saveState()" /></div>
+        </div>
+
+        <div class="sheet-section-title">3. Utility Shutoffs &amp; Outage Hotlines</div>
+        <div class="grid-2" style="gap:8px;">
+          <div class="print-line-field"><strong>Main Water Shutoff:</strong> <input type="text" data-print="fr_water_loc" placeholder="Exact location" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Gas Shutoff &amp; Wrench:</strong> <input type="text" data-print="fr_gas_loc" placeholder="Exact location" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Electric Panel / Utility #:</strong> <input type="text" data-print="fr_elec" placeholder="Location &amp; Outage Phone" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Gas / Water Utility #:</strong> <input type="text" data-print="fr_gas_ph" placeholder="Emergency Phone" oninput="saveState()" /></div>
+        </div>
+
+        <div class="sheet-section-title">4. Quick-Locate Map &amp; Key Accounts (No Passwords)</div>
+        <div class="grid-2" style="gap:8px;">
+          <div class="print-line-field"><strong>Primary Bank &amp; Phone:</strong> <input type="text" data-print="fr_bank" placeholder="Bank name &amp; 800#" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Home / Auto Insurance:</strong> <input type="text" data-print="fr_ins" placeholder="Carrier, Claims # &amp; Last 4" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Tier 2 Vault / Pouch Location:</strong> <input type="text" data-print="fr_vault" placeholder="Where IDs, Cash &amp; USB are stored" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Local Non-Emergency Police:</strong> <input type="text" data-print="fr_police" placeholder="10-digit number" oninput="saveState()" /></div>
+        </div>
+        <div class="sheet-footer">
+          <span><strong>Universal:</strong> 911 (Emergency) &bull; 211 (Shelters/Info) &bull; 988 (Crisis)</span>
+          <span class="print-brand-mark"></span>
+        </div>
+      </div>
+
+      <!-- 2. 1-PAGE SOLAR & INVERTER HOOKUP CARD -->
+      <div id="hookup-print-area" class="sheet-preview">
+        <div class="sheet-title-bar">
+          <h3>&#9728; 1-Page Solar &amp; 12V Inverter Hookup Card</h3>
+          <span style="font-size:0.8rem; font-weight:700; color:#475569;">KEEP WITH SOLAR &amp; BATTERY GEAR</span>
+        </div>
+
+        <div class="sheet-section-title">1. My Specific Solar &amp; Inverter Gear (Type or Hand-Write)</div>
+        <div class="grid-2" style="gap:8px;">
+          <div class="print-line-field"><strong>Solar Panels &amp; Total W:</strong> <input type="text" data-print="hk_panels" placeholder="e.g. Harbor Freight 100W Kit + Manifold" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Charge Controller &amp; Mode:</strong> <input type="text" data-print="hk_ctrl" placeholder="e.g. Renogy 30A MPPT (LiFePO4)" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>12V Battery Type &amp; Ah:</strong> <input type="text" data-print="hk_batt" placeholder="e.g. LiTime 12V 100Ah LiFePO4" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Inverter Model &amp; Max W:</strong> <input type="text" data-print="hk_inv" placeholder="e.g. 1,000W Pure Sine Wave" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Inline Fuse Size &amp; Spares:</strong> <input type="text" data-print="hk_fuse" placeholder="e.g. 150A ANL Fuse (Spare in pouch)" oninput="saveState()" /></div>
+          <div class="print-line-field"><strong>Storage Location of Cables:</strong> <input type="text" data-print="hk_loc" placeholder="e.g. Garage Shelf B / Red Bin" oninput="saveState()" /></div>
+        </div>
+
+        <div class="sheet-section-title">2. Exact Hookup &amp; Tear-Down Sequence (Never Skip Order!)</div>
+        <div class="grid-2" style="gap:12px;">
+          <div style="border:1px solid #cbd5e1; border-radius:6px; padding:10px; font-size:0.86rem;">
+            <strong>&#9989; CONNECTING (Setup Order)</strong>
+            <ol style="margin:5px 0 0; padding-left:18px;">
+              <li>Confirm Inverter power switch is <strong>OFF</strong> and solar panels are covered or unplugged.</li>
+              <li><strong>Solar Controller &rarr; Battery FIRST:</strong> Attach controller wires to the 12V battery (RED +, then BLACK &minus;) so the controller wakes up and detects 12V.</li>
+              <li><strong>Solar Panels &rarr; Controller SECOND:</strong> Aim panels south (tilted toward sun) and plug into controller.</li>
+              <li><strong>Inverter &rarr; Battery:</strong> Attach <strong>RED (+)</strong> cable (with inline fuse near battery) first, then <strong>BLACK (&minus;)</strong>. Switch inverter ON, then plug in appliances one at a time.</li>
+            </ol>
+          </div>
+          <div style="border:1px solid #cbd5e1; border-radius:6px; padding:10px; font-size:0.86rem;">
+            <strong>&#9940; DISCONNECTING (Tear-Down Order)</strong>
+            <ol style="margin:5px 0 0; padding-left:18px;">
+              <li>Turn OFF and unplug all household appliances from the inverter.</li>
+              <li>Switch the Inverter power button <strong>OFF</strong>.</li>
+              <li>Disconnect Inverter cables: <strong>BLACK (&minus;) FIRST</strong>, then <strong>RED (+)</strong>.</li>
+              <li><strong>Solar Panels FIRST:</strong> Unplug solar panels from the charge controller.</li>
+              <li><strong>Battery LAST:</strong> Disconnect the charge controller from the 12V battery.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sheet-section-title">3. Cable Gauge, Fuse &amp; Battery Quick Reference</div>
+        <table class="data-table" style="font-size:0.83rem; margin:6px 0;">
+          <thead><tr><th>Inverter Size (12V)</th><th>Max Cable Length</th><th>Copper Cable Gauge</th><th>Inline Fuse (RED +)</th><th>Safe Battery Choice</th></tr></thead>
+          <tbody>
+            <tr><td><strong>150W</strong> (Car 12V Plug)</td><td>Built-in cord</td><td>14–16 AWG</td><td>Car's 15A–20A fuse</td><td>Car 12V socket (idle car outdoors for long use)</td></tr>
+            <tr><td><strong>500W – 1,000W</strong></td><td>2 to 3 feet</td><td><strong>4 AWG</strong> pure copper</td><td><strong>125A – 150A</strong> ANL</td><td>100Ah Deep-Cycle (LiFePO4 or AGM)</td></tr>
+            <tr><td><strong>1,500W – 2,000W</strong></td><td>2 to 3 feet</td><td><strong>2 AWG – 1/0 AWG</strong></td><td><strong>200A – 250A</strong> ANL</td><td>100Ah–200Ah LiFePO4 (check BMS amp rating)</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:0.82rem; margin-top:6px;">
+          <strong>Critical Safety Rules:</strong> (1) Never charge LiFePO4 batteries below 32&deg;F unless self-heating. (2) Keep regular car starter batteries above 80% if engine is off; if idling a vehicle to recharge, park <strong>20+ ft outdoors</strong> away from doors/windows. (3) Keep inverter dry, ventilated, and switched OFF when not in use.
+        </div>
+        <div class="sheet-footer">
+          <span><strong>Battery Rules:</strong> Car Starter = ~20% safe engine-off &bull; AGM Deep-Cycle = 50% &bull; LiFePO4 = 85%+</span>
+          <span class="print-brand-mark"></span>
+        </div>
+      </div>
+
+      <!-- 3. CUT-OUT DEVICE LABELS (5 SEPARATE LABELS) -->
+      <div id="tags-print-area">
+        <h3 class="no-print" style="margin:0 0 12px;">Cut-Out Device Labels (Print, Cut &amp; Tape Directly Onto Each Device)</h3>
+        <div class="tags-grid">
+
+          <div class="device-tag">
+            <div class="tag-cut-hint">&#9986; Cut along dashed line &amp; stick to Solar Kit / Controller</div>
+            <h4>&#9728; Solar Panel &amp; Controller Label</h4>
+            <div class="print-line-field"><strong>Panel Array / Watts:</strong> <input type="text" data-print="lbl_sol_w" placeholder="e.g. 100W (4x25W Manifold)" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Controller Battery Mode:</strong> <input type="text" data-print="lbl_sol_mode" placeholder="e.g. AGM or LiFePO4 (12V)" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Test Open-Circuit Volts:</strong> <input type="text" data-print="lbl_sol_voc" placeholder="Healthy sun reading: 18V–24V" oninput="saveState()" /></div>
+            <ul style="font-size:0.81rem; margin:6px 0 0; padding-left:18px;">
+              <li><strong>CONNECT:</strong> 12V Battery <strong>FIRST</strong> &rarr; Solar Panels <strong>SECOND</strong>.</li>
+              <li><strong>DISCONNECT:</strong> Solar Panels <strong>FIRST</strong> &rarr; Battery <strong>LAST</strong>.</li>
+              <li><strong>AIM:</strong> Face true South; avoid even partial shade on any cell.</li>
+              <li><strong>COLD:</strong> Do not charge standard LiFePO4 below 32&deg;F.</li>
+            </ul>
+          </div>
+
+          <div class="device-tag">
+            <div class="tag-cut-hint">&#9986; Cut along dashed line &amp; stick to Power Inverter</div>
+            <h4>&#128268; 12V Power Inverter Label</h4>
+            <div class="print-line-field"><strong>Max Running / Surge W:</strong> <input type="text" data-print="lbl_inv_w" placeholder="e.g. 1,000W Run / 2,000W Surge" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Waveform &amp; Fuse Size:</strong> <input type="text" data-print="lbl_inv_fuse" placeholder="Pure Sine &bull; 150A ANL on RED (+)" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Required Cable Gauge:</strong> <input type="text" data-print="lbl_inv_awg" placeholder="e.g. 4 AWG Copper (2–3 ft)" oninput="saveState()" /></div>
+            <ul style="font-size:0.81rem; margin:6px 0 0; padding-left:18px;">
+              <li><strong>HOOKUP:</strong> Switch <strong>OFF</strong> &rarr; RED (+) first, BLACK (&minus;) second.</li>
+              <li><strong>UNHOOK:</strong> Switch <strong>OFF</strong> &rarr; BLACK (&minus;) first, RED (+) second.</li>
+              <li><strong>CAR USE:</strong> Engine off = light loads only. For heavy loads, idle vehicle <strong>20+ ft outdoors</strong> (CO danger!).</li>
+              <li><strong>IDLE:</strong> Turn inverter switch OFF when not in use so it won't drain battery.</li>
+            </ul>
+          </div>
+
+          <div class="device-tag">
+            <div class="tag-cut-hint">&#9986; Cut along dashed line &amp; stick to Emergency Radio</div>
+            <h4>&#128251; Emergency Radio Quick Label</h4>
+            <div style="font-size:0.82rem; margin-bottom:5px;"><strong>All 7 Official U.S. NOAA Frequencies (MHz):</strong></div>
+            <div style="margin-bottom:7px;">
+              <span class="freq-pill">162.400</span><span class="freq-pill">162.425</span><span class="freq-pill">162.450</span>
+              <span class="freq-pill">162.475</span><span class="freq-pill">162.500</span><span class="freq-pill">162.525</span>
+              <span class="freq-pill">162.550</span>
+            </div>
+            <div class="print-line-field"><strong>Best Local NOAA Ch:</strong> <input type="text" data-print="tag_noaa" placeholder="e.g. Ch 4 / 162.550" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Local AM / FM News:</strong> <input type="text" data-print="tag_am" placeholder="e.g. 1000 AM / 97.3 FM" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Non-Emerg Police:</strong> <input type="text" data-print="tag_pol" placeholder="10-digit #" oninput="saveState()" /></div>
+            <div style="font-size:0.8rem; color:#334155; margin-top:5px;"><strong>911</strong> Emergency &bull; <strong>211</strong> Shelters/Info &bull; <strong>988</strong> Crisis</div>
+          </div>
+
+          <div class="device-tag">
+            <div class="tag-cut-hint">&#9986; Cut along dashed line &amp; stick to Power Station / Generator</div>
+            <h4>&#9889; Generator / Power Station Label</h4>
+            <div class="print-line-field"><strong>Max Running Watts:</strong> <input type="text" data-print="tag_watts" placeholder="e.g. 8,000W Gen / 1,024Wh Station" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Last Charge / Oil Test:</strong> <input type="text" data-print="tag_test" placeholder="Date (Check every 3-6 mos)" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>CPAP 12V Cord Loc:</strong> <input type="text" data-print="tag_cpap" placeholder="Where DC cord is stored" oninput="saveState()" /></div>
+            <ul style="font-size:0.81rem; margin:6px 0 0; padding-left:18px;">
+              <li><strong>CO DANGER:</strong> Run gas/propane generators <strong>OUTDOORS 20+ ft</strong> from doors/windows. Never in a garage.</li>
+              <li><strong>CPAP SAVER:</strong> Heater/Tube OFF + 12V DC cord triples battery runtime.</li>
+              <li><strong>CORDS:</strong> Use 30A L14-30 breakout cord or transfer switch above 1,500W.</li>
+            </ul>
+          </div>
+
+          <div class="device-tag">
+            <div class="tag-cut-hint">&#9986; Cut along dashed line &amp; stick near Wi-Fi Router</div>
+            <h4>&#128225; Router &amp; ISP Quick Label</h4>
+            <div class="print-line-field"><strong>ISP Provider:</strong> <input type="text" data-print="tag_isp" placeholder="e.g. Xfinity / CenturyLink" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>ISP Support Phone:</strong> <input type="text" data-print="tag_isp_ph" placeholder="800-xxx-xxxx" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Account # (Last 4):</strong> <input type="text" data-print="tag_isp_acct" placeholder="Last 4 digits" oninput="saveState()" /></div>
+            <div class="print-line-field"><strong>Router Admin IP:</strong> <input type="text" data-print="tag_ip" placeholder="e.g. 192.168.1.1" oninput="saveState()" /></div>
+            <div style="font-size:0.81rem; margin-top:6px; background:#f8fafc; padding:6px 8px; border-radius:4px; border:1px solid #e2e8f0;">
+              <strong>30-Sec Reset:</strong> Unplug Modem &amp; Router &rarr; wait 30 sec &rarr; plug in Modem first (wait 2 min) &rarr; plug in Router.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CAR BATTERY, INVERTER & SOLAR GUIDE ==================== -->
+    <section id="tab-diy" class="tab-panel">
+
+      <div class="card guide-body">
+        <div class="phase-header">
+          <div>
+            <h2>Part 1: Regular Car Battery vs. Deep-Cycle Battery (Why It Matters)</h2>
+            <p class="phase-sub">They look almost identical on the outside, but their internal plates behave completely differently during a blackout.</p>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Regular Car Starter Battery (SLI)</th>
+              <th>Deep-Cycle Lead-Acid / AGM</th>
+              <th>Deep-Cycle LiFePO4 (Lithium)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Designed For</strong></td><td>Massive 3-second burst to crank an engine, then instant recharge.</td><td>Steady, multi-hour power draws (RVs, marine, trolling motors).</td><td>Steady daily deep cycling (solar, RV, modern home backup).</td></tr>
+            <tr><td><strong>Internal Plates</strong></td><td>Many paper-thin sponge-lead plates (high surface area, fragile).</td><td>Thick, solid lead plates built to resist deep discharge wear.</td><td>Prismatic LiFePO4 cells + built-in Battery Management System (BMS).</td></tr>
+            <tr><td><strong>Safe Usable Capacity</strong><br><em>(Engine OFF)</em></td><td><strong>~20% max</strong> (~150 Wh on a 60Ah car battery) before risking a dead car.</td><td><strong>50% max</strong> (~600 Wh on a 100Ah battery).</td><td><strong>85%–100%</strong> (~1,088–1,280 Wh on a 100Ah battery).</td></tr>
+            <tr><td><strong>Lifespan (Deep Cycles)</strong></td><td>~10–30 deep discharges before permanent damage.</td><td>~500–1,000 cycles (3–5 years).</td><td><strong>4,000+ cycles (10+ years)</strong>.</td></tr>
+            <tr><td><strong>Weight (100Ah) &amp; Indoor Use</strong></td><td>~40–50 lbs &bull; Vents hydrogen gas (keep outdoors/under hood).</td><td>~60–65 lbs &bull; Sealed AGM is safe indoors.</td><td><strong>~22–24 lbs</strong> &bull; Zero fumes, completely indoor-safe.</td></tr>
+            <tr><td><strong>Emergency Verdict</strong></td><td><strong>Good in a pinch:</strong> Fine for phones/lamps briefly, OR heavy loads while idling <em>20+ ft outdoors</em>.</td><td><strong>Solid budget backup:</strong> Heavy, but reliable and charges in freezing weather.</td><td><strong>Best overall DIY choice:</strong> Light, 2&times; usable energy of AGM, 10-year life.</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Best-Value 12V 100Ah LiFePO4 Batteries for DIY Inverter Setups</h4>
+        <table class="data-table">
+          <thead><tr><th>Model</th><th>Typical Street Price</th><th>Highlights</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ECO-WORTHY 12V 100Ah</strong></td><td>~$219</td><td>22.4 lbs, 100A BMS, 1,200Wh.</td><td>Lowest budget indoor DIY backup.</td></tr>
+            <tr><td><strong>LiTime 12V 100Ah Group 24</strong></td><td>~$300–$320</td><td>4,000+ cycles, compact Group 24, low-temp cutoff.</td><td>Best all-around proven value.</td></tr>
+            <tr><td><strong>Renogy Mini 100Ah Self-Heating</strong></td><td>~$360–$400</td><td>Built-in heating pads + Bluetooth; charges below freezing.</td><td>Cold garages, sheds, or winter RVs.</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Recommended 10A–20A Smart LiFePO4 Chargers (Wall / Generator Recharging)</h4>
+        <table class="data-table">
+          <thead><tr><th>Charger Model</th><th>Speed (100Ah Refill)</th><th>Chemistry &amp; BMS Wake-Up</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LiTime 12V 20A LiFePO4</strong> (~$94)</td><td>20A (~5 hrs)</td><td>12V LiFePO4 only &bull; Automatic 0V activation</td><td>Fastest budget lithium-only charger.</td></tr>
+            <tr><td><strong>NOCO GENIUS10</strong> (~$100)</td><td>10A (~10 hrs)</td><td>6V/12V Lead-Acid, AGM &amp; Lithium &bull; Force Mode</td><td>One versatile charger for cars + backup battery.</td></tr>
+            <tr><td><strong>Victron Blue Smart IP65 15A</strong> (~$176)</td><td>15A (~6.5 hrs)</td><td>Lead-Acid &amp; Lithium &bull; 0V revive + IP65 + Bluetooth</td><td>Premium weatherproof &amp; long-term storage mode.</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Exact Accessories Needed to Build a Safe 12V Inverter Backup</h4>
+        <ul>
+          <li><strong>Pure Sine Wave Inverter (1,000W recommended, e.g., Renogy 1000W ~$150):</strong> Always choose <strong>Pure Sine Wave</strong> (avoid cheap Modified Sine Wave units that can buzz or damage CPAPs, TVs, laptops, and furnace fans).</li>
+          <li><strong>Short Pure Copper Battery Cables (2–3 ft):</strong> Use <strong>4 AWG</strong> for 1,000W (or <strong>2 AWG</strong> for 1,500W–2,000W).</li>
+          <li><strong>Inline ANL Fuse + Holder (Mandatory):</strong> Put a <strong>125A–150A fuse</strong> on the <strong>RED (+)</strong> cable within 6–12 inches of the battery terminal.</li>
+        </ul>
+      </div>
+
+      <div class="card guide-body">
+        <div class="phase-header">
+          <div>
+            <h2>Part 2: Complete Emergency Solar Power Guide (Including Older Boxed Kits)</h2>
+            <p class="phase-sub">How solar systems work, how to revive 10–12-year-old boxed panels (like Harbor Freight kits), and realistic power expectations.</p>
+          </div>
+        </div>
+
+        <div class="solar-chain">
+          <div class="chain-step"><strong>1. Solar Panels</strong><br>Capture sunlight as 18V–24V DC.</div>
+          <div class="chain-arrow">&rarr;</div>
+          <div class="chain-step"><strong>2. Charge Controller</strong><br>Protects battery from overcharging.</div>
+          <div class="chain-arrow">&rarr;</div>
+          <div class="chain-step"><strong>3. Battery Bank</strong><br>12V Deep-Cycle OR Power Station.</div>
+          <div class="chain-arrow">&rarr;</div>
+          <div class="chain-step"><strong>4. Inverter / Loads</strong><br>Runs 12V DC or 120V AC gear.</div>
+        </div>
+
+        <h4>Reviving Older Boxed Solar Kits (e.g., 10–12-Year-Old Harbor Freight Manifold Kits)</h4>
+        <ol>
+          <li><strong>Inspect Hardware:</strong> Unused panels do not expire on the shelf. Check that wire jackets aren't brittle and SAE/barrel connectors on the combiner manifold fit snugly.</li>
+          <li><strong>Sun Voltage Test:</strong> Prop one panel in direct sun and test the plug with a DC multimeter. Healthy 12V panels read <strong>18V to 24V</strong> open-circuit.</li>
+          <li><strong>CRITICAL Hookup Order:</strong> Always connect the <strong>12V Battery to the Charge Controller FIRST</strong>, then plug the <strong>Solar Panels in SECOND</strong>. When tearing down, unplug <strong>Solar Panels FIRST</strong>, then disconnect the Battery.</li>
+          <li><strong>Controller Upgrade Note:</strong> Older Harbor Freight controllers were built for <strong>Lead-Acid / AGM only</strong> (PWM). To charge a modern <strong>LiFePO4</strong> battery—or harvest 20–30% more power on cloudy days—upgrade the controller to a modern <strong>30A MPPT Controller</strong> (e.g., Renogy Rover 30A ~$120).</li>
+          <li><strong>Print Your Gear Labels:</strong> Go to <strong>Tab 3</strong> to print the <strong>1-Page Solar &amp; Inverter Hookup Card</strong> plus separate cut-out labels to stick directly onto your solar kit and inverter!</li>
+        </ol>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button class="btn btn-primary btn-sm" onclick="switchTab('tab-calc', document.querySelectorAll('.tab-btn')[1])">Test Your 12V &amp; Solar Numbers in Calculator &rarr;</button>
+          <button class="btn btn-accent btn-sm" onclick="switchTab('tab-print', document.querySelectorAll('.tab-btn')[2])">Print Solar/Inverter Hookup Card &amp; Labels &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM BRANDED FOOTER -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong id="brandFooterName">Ken Gleed Preparedness Tools</strong> &bull;
+        <span id="brandFooterNote">100% Local &amp; Private — No accounts, no tracking, no cloud servers.</span>
+      </div>
+      <div>
+        <a id="brandFooterLink" href="https://kengleed.com" target="_blank" rel="noopener">kengleed.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Saved locally</div>
+
+  <script>
+    const STORAGE_KEY = 'cyber_disaster_readiness_v4';
+
+    const DEFAULT_BRAND = {
+      name: 'Ken Gleed Preparedness Tools',
+      tagline: 'Practical, Zero-Cloud Tools Built to Help',
+      url: 'https://kengleed.com',
+      footer: '100% Local & Private — No accounts, no tracking, no cloud servers.'
+    };
+
+    const PHASES = {
+      1: ['p1-1','p1-2','p1-3','p1-4','p1-5','p1-6'],
+      2: ['p2-1','p2-2','p2-3','p2-4'],
+      3: ['p3-1','p3-2','p3-3','p3-4','p3-5','p3-6'],
+      4: ['p4-1','p4-2']
+    };
+    const ALL_CHECKS = [].concat(...Object.values(PHASES));
+
+    const APPLIANCES = [
+      { id: 'fridge', name: 'Refrigerator', run: 180, start: 1200, defOn: true, defQty: 1, defHrs: 8, note: 'Cycles ~8 hrs/day' },
+      { id: 'freezer', name: 'Chest / Upright Freezer', run: 175, start: 1200, defOn: true, defQty: 1, defHrs: 8, note: 'Cycles ~8 hrs/day' },
+      { id: 'furnace', name: 'Gas Furnace Blower Fan', run: 650, start: 1800, defOn: true, defQty: 1, defHrs: 6, note: 'Fan only (gas heat)' },
+      { id: 'waterh', name: 'Gas Water Heater Fan/Vent', run: 200, start: 400, defOn: false, defQty: 1, defHrs: 3, note: 'Power-vent models' },
+      { id: 'lights', name: 'LED Lights / Lamps', run: 12, start: 12, defOn: true, defQty: 6, defHrs: 6, note: '12W per LED bulb' },
+      { id: 'tv60', name: '60" Standard LED TV', run: 110, start: 120, defOn: false, defQty: 1, defHrs: 4, note: 'News & family morale (~90–130W)' },
+      { id: 'router', name: 'Wi-Fi Router & Modem', run: 25, start: 25, defOn: true, defQty: 1, defHrs: 12, note: 'If ISP stays up' },
+      { id: 'starlink', name: 'Satellite Internet (Starlink)', run: 65, start: 100, defOn: false, defQty: 1, defHrs: 12, note: 'Standard dish (~50–75W)' },
+      { id: 'laptop', name: 'Laptop Computer', run: 65, start: 65, defOn: false, defQty: 1, defHrs: 4, note: 'Charging / active use' },
+      { id: 'phones', name: 'Phone / Tablet Charging', run: 20, start: 20, defOn: true, defQty: 2, defHrs: 3, note: 'Per charger' },
+      { id: 'fan', name: 'Box Fan / Standing Fan', run: 75, start: 120, defOn: false, defQty: 1, defHrs: 6, note: 'Cooling / airflow' },
+      { id: 'cpap_dc', name: 'CPAP (Heater OFF + 12V DC Cord)', run: 13, start: 15, defOn: true, defQty: 1, defHrs: 8, note: 'Best blackout mode', isMed: 'cpap' },
+      { id: 'cpap_ac', name: 'CPAP (Heated Humidifier ON - AC)', run: 55, start: 65, defOn: false, defQty: 1, defHrs: 8, note: 'High battery draw', isMed: 'cpap' },
+      { id: 'o2_poc', name: 'Oxygen Concentrator — Portable (POC)', run: 75, start: 120, defOn: false, defQty: 1, defHrs: 12, note: '40–120W typical', isMed: 'o2_poc' },
+      { id: 'o2_5l', name: 'Oxygen Concentrator — Home 5L (Stationary)', run: 350, start: 900, defOn: false, defQty: 1, defHrs: 24, note: '24/7 continuous draw', isMed: 'o2_home' },
+      { id: 'o2_10l', name: 'Oxygen Concentrator — Home 10L (High-Flow)', run: 550, start: 1200, defOn: false, defQty: 1, defHrs: 24, note: '24/7 heavy draw', isMed: 'o2_home' },
+      { id: 'sump', name: 'Sump Pump (1/2 HP)', run: 800, start: 2000, defOn: false, defQty: 1, defHrs: 2, note: 'High motor surge' },
+      { id: 'well', name: 'Well Pump (1/2–3/4 HP — often 240V)', run: 1000, start: 2500, defOn: false, defQty: 1, defHrs: 1, note: 'Check if 240V transfer needed' },
+      { id: 'micro', name: 'Microwave Oven (Short Heating)', run: 1100, start: 1200, defOn: false, defQty: 1, defHrs: 0.5, note: '0.5 hr = 30 min/day' },
+      { id: 'coffee', name: 'Drip Coffee Maker', run: 900, start: 900, defOn: false, defQty: 1, defHrs: 0.5, note: '0.5 hr = 30 min/day' },
+      { id: 'heater', name: 'Electric Space Heater (Avoid on Batteries!)', run: 1500, start: 1500, defOn: false, defQty: 1, defHrs: 4, note: 'Massive power hog' }
+    ];
+
+    function buildApplianceRows() {
+      const container = document.getElementById('applianceList');
+      container.innerHTML = APPLIANCES.map(a => `
+        <div class="appliance-row">
+          <input type="checkbox" id="app-on-${a.id}" ${a.defOn ? 'checked' : ''} onchange="recalcAll()" />
+          <div>
+            <label for="app-on-${a.id}" style="font-weight:600; cursor:pointer;">${a.name}</label>
+            <div class="appliance-meta">${a.run}W run / ${a.start}W start &bull; ${a.note}</div>
+          </div>
+          <input type="number" id="app-qty-${a.id}" min="1" max="20" value="${a.defQty}" oninput="recalcAll()" aria-label="Quantity for ${a.name}" />
+          <input type="number" class="hide-sm" id="app-hrs-${a.id}" min="0.5" max="24" step="0.5" value="${a.defHrs}" oninput="recalcAll()" aria-label="Hours per day for ${a.name}" />
+        </div>
+      `).join('');
+    }
+
+    function toggleBrandEditor() {
+      document.getElementById('brandEditor').classList.toggle('open');
+    }
+
+    function applyBrandingToUI(b) {
+      const name = (b.name || DEFAULT_BRAND.name).trim();
+      const tag = (b.tagline || DEFAULT_BRAND.tagline).trim();
+      const urlRaw = (b.url || DEFAULT_BRAND.url).trim();
+      const href = /^https?:\/\//i.test(urlRaw) ? urlRaw : 'https://' + urlRaw;
+      const displayUrl = urlRaw.replace(/^https?:\/\//i, '');
+      const foot = (b.footer || DEFAULT_BRAND.footer).trim();
+
+      document.getElementById('brandHeaderName').textContent = name;
+      document.getElementById('brandHeaderTagline').textContent = tag;
+      document.getElementById('brandHeaderLink').textContent = displayUrl;
+      document.getElementById('brandHeaderLink').href = href;
+
+      document.getElementById('brandFooterName').textContent = name;
+      document.getElementById('brandFooterNote').textContent = foot;
+      document.getElementById('brandFooterLink').textContent = displayUrl;
+      document.getElementById('brandFooterLink').href = href;
+
+      const today = new Date().toLocaleDateString();
+      document.querySelectorAll('.print-brand-mark').forEach(el => {
+        el.textContent = `${name} (${displayUrl}) • Updated ${today}`;
+      });
+    }
+
+    function updateBranding() {
+      applyBrandingToUI({
+        name: document.getElementById('inBrandName').value,
+        tagline: document.getElementById('inBrandTag').value,
+        url: document.getElementById('inBrandUrl').value,
+        footer: document.getElementById('inBrandFoot').value
+      });
+      saveState();
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDrawer(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      btn.innerHTML = isOpen ? 'Hide guide &#9652;' : 'How to do this &#9662;';
+    }
+
+    function toggleCheck(id) {
+      const chk = document.getElementById('chk-' + id);
+      const item = document.getElementById('item-' + id);
+      item.classList.toggle('done', chk.checked);
+      updateProgress();
+      saveState();
+    }
+
+    function updateProgress() {
+      let totalDone = 0;
+      for (const [phase, ids] of Object.entries(PHASES)) {
+        let pDone = 0;
+        ids.forEach(id => {
+          const chk = document.getElementById('chk-' + id);
+          if (chk && chk.checked) { pDone++; totalDone++; }
+        });
+        const badge = document.getElementById('phase-count-' + phase);
+        if (badge) badge.textContent = `${pDone} / ${ids.length}`;
+      }
+      const pct = Math.round((totalDone / ALL_CHECKS.length) * 100);
+      document.getElementById('progressText').textContent = `${totalDone} of ${ALL_CHECKS.length} tasks completed`;
+      document.getElementById('progressPct').textContent = `${pct}% Ready`;
+      document.getElementById('progressFill').style.width = pct + '%';
+      const snap = document.getElementById('printProgressSnap');
+      if (snap) snap.textContent = `Progress: ${totalDone} / ${ALL_CHECKS.length} (${pct}%)`;
+    }
+
+    function recalcAll() {
+      const adults = Math.max(0, parseInt(document.getElementById('calcAdults').value) || 0);
+      const kids = Math.max(0, parseInt(document.getElementById('calcKids').value) || 0);
+      const pets = Math.max(0, parseInt(document.getElementById('calcPets').value) || 0);
+      const days = parseInt(document.getElementById('calcDays').value) || 3;
+
+      const people = adults + kids;
+      document.getElementById('outWater').textContent = `${Math.ceil((people * 1 + pets * 0.5) * days)} gal`;
+      document.getElementById('outMeals').textContent = `${people * 3 * days} meals`;
+      document.getElementById('outCash').textContent = `$${Math.max(100, Math.round((adults * 50 + kids * 25) * days / 50) * 50).toLocaleString()}`;
+
+      let totalRunW = 0, maxExtraSurge = 0, dailyWh = 0, cpapDailyWh = 0;
+      let hasHomeO2 = false, hasPocO2 = false;
+
+      APPLIANCES.forEach(a => {
+        if (!document.getElementById('app-on-' + a.id).checked) return;
+        const qty = Math.max(1, parseInt(document.getElementById('app-qty-' + a.id).value) || 1);
+        const hrs = Math.min(24, Math.max(0.5, parseFloat(document.getElementById('app-hrs-' + a.id).value) || a.defHrs));
+        totalRunW += a.run * qty;
+        const extraSurge = a.start - a.run;
+        if (extraSurge > maxExtraSurge) maxExtraSurge = extraSurge;
+        const wh = Math.round(a.run * qty * hrs);
+        dailyWh += wh;
+        if (a.isMed === 'cpap') cpapDailyWh += wh;
+        if (a.isMed === 'o2_home') hasHomeO2 = true;
+        if (a.isMed === 'o2_poc') hasPocO2 = true;
+      });
+
+      const peakSurgeW = totalRunW + maxExtraSurge;
+      const solarW = Math.max(0, parseFloat(document.getElementById('userSolarWatts').value) || 0);
+      const sunHrs = parseFloat(document.getElementById('userSunHours').value) || 3.5;
+      const solarEff = parseFloat(document.getElementById('userSolarCtrl').value) || 0.75;
+      const dailySolarWh = Math.round(solarW * sunHrs * solarEff);
+
+      document.getElementById('outRunW').textContent = `${totalRunW.toLocaleString()} W`;
+      document.getElementById('outSurgeW').textContent = `${peakSurgeW.toLocaleString()} W`;
+      document.getElementById('outDailyWh').textContent = `${dailyWh.toLocaleString()} Wh`;
+      document.getElementById('outSolarWh').textContent = `${dailySolarWh.toLocaleString()} Wh`;
+
+      const userGen = parseInt(document.getElementById('userGenWatts').value) || 0;
+      const genBox = document.getElementById('genFeedback');
+      const recGen = Math.ceil((Math.max(totalRunW * 1.25, peakSurgeW * 0.85)) / 500) * 500;
+      if (totalRunW === 0) {
+        genBox.className = 'callout';
+        genBox.innerHTML = '<strong>Generator Sizing:</strong> Check at least one device above to calculate your power needs.';
+      } else if (userGen > 0) {
+        const loadPct = Math.round((totalRunW / userGen) * 100);
+        if (loadPct <= 80 && userGen * 1.15 >= peakSurgeW) {
+          genBox.className = 'callout callout-ok';
+          genBox.innerHTML = `<strong>Your ${userGen.toLocaleString()}W Generator: Plenty of Headroom (${loadPct}% running load).</strong> Safely inside the 80% continuous-load zone.`;
+        } else if (loadPct <= 95) {
+          genBox.className = 'callout callout-warn';
+          genBox.innerHTML = `<strong>Your ${userGen.toLocaleString()}W Generator: Tight Fit (${loadPct}% load).</strong> Stagger starting motors one at a time.`;
+        } else {
+          genBox.className = 'callout callout-danger';
+          genBox.innerHTML = `<strong>Your ${userGen.toLocaleString()}W Generator: Overloaded (${loadPct}% load).</strong> Uncheck non-essentials or run appliances in shifts.`;
+        }
+      } else {
+        genBox.className = 'callout';
+        genBox.innerHTML = `<strong>Recommended Generator Size:</strong> At least <strong>${Math.max(1000, recGen).toLocaleString()} Running Watts</strong> (covers ${totalRunW.toLocaleString()}W load + ${peakSurgeW.toLocaleString()}W surge).`;
+      }
+
+      const cordBox = document.getElementById('cordFeedback');
+      if (totalRunW > 1500) {
+        cordBox.style.display = 'block';
+        cordBox.innerHTML = `<strong>Extension Cord Safety Alert (${totalRunW.toLocaleString()}W):</strong> Do not push this through a single 15A household cord (max 1,875W). Use a <strong>Transfer Switch / Interlock</strong> or a <strong>10-gauge 30A L14-30 Generator Breakout ("Spider") Cord</strong>.`;
+      } else {
+        cordBox.style.display = 'none';
+      }
+
+      const userStationWh = Math.max(0, parseInt(document.getElementById('userBattWh').value) || 0);
+      const diyAh = Math.max(0, parseFloat(document.getElementById('userDiyAh').value) || 0);
+      const diyType = document.getElementById('userDiyType').value;
+      const stationUsable = Math.round(userStationWh * 0.85);
+
+      const diyDod = diyType === 'lifepo4' ? 0.85 : (diyType === 'agm' ? 0.50 : 0.20);
+      const diyVolts = diyType === 'lifepo4' ? 12.8 : 12.0;
+      const diyLabel = diyType === 'lifepo4' ? 'Deep-Cycle LiFePO4 (85%)' : (diyType === 'agm' ? 'Deep-Cycle AGM (50%)' : 'Car Starter Battery (20% safe engine-off)');
+      const diyUsable = Math.round(diyAh * diyVolts * diyDod * 0.88);
+      const totalUsableBatt = stationUsable + diyUsable;
+
+      const battBox = document.getElementById('battFeedback');
+      const carWarn = document.getElementById('carBattWarn');
+      const totalMultiDayWh = Math.round((dailyWh * days) / 0.85);
+
+      if (diyAh > 0 && diyType === 'car') {
+        carWarn.style.display = 'block';
+        carWarn.innerHTML = `<strong>Regular Car Starter Battery Notice:</strong> Engine-off safe draw is limited to ~20% (~${diyUsable} Wh) so you don't damage the thin starter plates or strand your vehicle. For longer/heavier loads, park the vehicle <strong>20+ ft outdoors</strong> and idle the engine so the alternator powers the inverter (typically up to ~1,000W).`;
+      } else {
+        carWarn.style.display = 'none';
+      }
+
+      if (totalRunW === 0) {
+        battBox.innerHTML = '<strong>Battery &amp; 12V Backup:</strong> Select devices above to estimate battery runtime.';
+      } else if (totalUsableBatt > 0) {
+        const contHrs = (totalUsableBatt / totalRunW).toFixed(1);
+        const dailyRatio = dailyWh > 0 ? (totalUsableBatt / dailyWh).toFixed(1) : '0';
+        let parts = [];
+        if (userStationWh > 0) parts.push(`Power Station: ~${stationUsable.toLocaleString()} usable Wh`);
+        if (diyAh > 0) parts.push(`${diyAh}Ah ${diyLabel}: ~${diyUsable.toLocaleString()} usable Wh (after inverter loss)`);
+        battBox.innerHTML = `<strong>Total Usable Battery Storage (~${totalUsableBatt.toLocaleString()} Wh):</strong> ${parts.join(' + ')}.<br>` +
+          `Runs your checked load continuously for <strong>~${contHrs} hours</strong> (or ~<strong>${dailyRatio} day(s)</strong> at your entered daily hours).` +
+          (cpapDailyWh > 0 ? `<br><em>CPAP Only (${days} nights):</em> Needs ~<strong>${Math.round((cpapDailyWh * days) / 0.85).toLocaleString()} Wh</strong> battery capacity.` : '');
+      } else {
+        battBox.innerHTML = `<strong>Battery Sizing (${days} Days Off-Grid):</strong> Covering everything checked purely on battery requires ~<strong>${totalMultiDayWh.toLocaleString()} Wh</strong>. Pair a <strong>1,000 Wh station or 12V 100Ah LiFePO4 + Pure Sine Inverter</strong> with a generator or solar panels.` +
+          (cpapDailyWh > 0 ? `<br><em>CPAP Only (${days} nights):</em> Needs ~<strong>${Math.round((cpapDailyWh * days) / 0.85).toLocaleString()} Wh</strong> battery capacity.` : '');
+      }
+
+      const solarBox = document.getElementById('solarFeedback');
+      const recSolarW = dailyWh > 0 ? Math.ceil((dailyWh / (sunHrs * solarEff)) / 50) * 50 : 0;
+      if (solarW > 0) {
+        const coverPct = dailyWh > 0 ? Math.round((dailySolarWh / dailyWh) * 100) : 0;
+        const rechargeTxt = totalUsableBatt > 0 ? ` Refills your battery from empty in ~<strong>${(totalUsableBatt / Math.max(1, dailySolarWh)).toFixed(1)} day(s)</strong>.` : '';
+        solarBox.className = coverPct >= 80 ? 'callout callout-ok' : 'callout';
+        solarBox.innerHTML = `<strong>Your ${solarW}W Solar Array:</strong> Harvests ~<strong>${dailySolarWh.toLocaleString()} Wh/day</strong>, covering <strong>${Math.min(100, coverPct)}%</strong> of your checked daily load.${rechargeTxt}` +
+          (coverPct < 100 && dailyWh > 0 ? ` Full solar offset needs ~<strong>${recSolarW.toLocaleString()}W</strong> of panels.` : '');
+      } else {
+        solarBox.className = 'callout';
+        solarBox.innerHTML = dailyWh > 0
+          ? `<strong>Solar Estimate:</strong> Enter your solar panel watts above (e.g. 45W, 100W, 200W). Fully offsetting your checked daily load (${dailyWh.toLocaleString()} Wh/day) in these sun conditions takes ~<strong>${recSolarW.toLocaleString()}W</strong> of panels.`
+          : '<strong>Solar Estimate:</strong> Enter your solar panel wattage above to calculate daily harvest.';
+      }
+
+      const medBox = document.getElementById('medFeedback');
+      if (hasHomeO2) {
+        medBox.style.display = 'block';
+        medBox.innerHTML = `<strong>Stationary Home Oxygen Alert:</strong> Continuous 5L–10L concentrators use <strong>7,200–14,400 Wh/day</strong> (~1.5–2.5 hrs on a 1,000 Wh battery). Always keep physician-prescribed <strong>backup oxygen cylinders</strong>, use Pure Sine Wave power, and register on your utility's Medical Priority List.`;
+      } else if (hasPocO2) {
+        medBox.style.display = 'block';
+        medBox.innerHTML = `<strong>Portable Oxygen (POC) Tip:</strong> A 1,000 Wh LiFePO4 battery runs a 60–100W POC for ~8–14 hours. Keep spare internal POC batteries charged and maintain backup oxygen cylinders.`;
+      } else {
+        medBox.style.display = 'none';
+      }
+
+      saveState();
+    }
+
+    function triggerPrint(modeClass) {
+      document.body.classList.remove('print-fridge', 'print-hookup', 'print-tags', 'print-checklist', 'print-checklist-full');
+      document.body.classList.add(modeClass);
+      window.print();
+      setTimeout(() => document.body.classList.remove(modeClass), 500);
+    }
+
+    function resetAllData() {
+      const ok = confirm('Reset all checkmarks, calculator numbers, drill notes, and printable form fields back to blank defaults?\n\n(Your custom header/footer branding will be kept.)');
+      if (!ok) return;
+
+      // Preserve current branding
+      const keptBrand = {
+        name: document.getElementById('inBrandName').value,
+        tagline: document.getElementById('inBrandTag').value,
+        url: document.getElementById('inBrandUrl').value,
+        footer: document.getElementById('inBrandFoot').value
+      };
+
+      // Clear checks
+      ALL_CHECKS.forEach(id => {
+        const el = document.getElementById('chk-' + id);
+        const item = document.getElementById('item-' + id);
+        if (el) el.checked = false;
+        if (item) item.classList.remove('done');
+      });
+
+      // Clear print inputs & notes
+      document.querySelectorAll('[data-print]').forEach(el => { el.value = ''; });
+      document.getElementById('drillNotes').value = '';
+
+      // Reset calculator defaults
+      document.getElementById('calcAdults').value = 2;
+      document.getElementById('calcKids').value = 0;
+      document.getElementById('calcPets').value = 0;
+      document.getElementById('calcDays').value = '3';
+      document.getElementById('userGenWatts').value = '';
+      document.getElementById('userBattWh').value = '';
+      document.getElementById('userDiyAh').value = '';
+      document.getElementById('userDiyType').value = 'lifepo4';
+      document.getElementById('userSolarWatts').value = '';
+      document.getElementById('userSunHours').value = '3.5';
+      document.getElementById('userSolarCtrl').value = '0.75';
+      buildApplianceRows();
+
+      applyBrandingToUI(keptBrand);
+      updateProgress();
+      recalcAll();
+      saveState();
+      showToast('All checklist & form entries reset');
+    }
+
+    function collectState() {
+      const checks = {};
+      ALL_CHECKS.forEach(id => { const el = document.getElementById('chk-' + id); if (el) checks[id] = el.checked; });
+      const printFields = {};
+      document.querySelectorAll('[data-print]').forEach(el => { printFields[el.getAttribute('data-print')] = el.value; });
+      const apps = {};
+      APPLIANCES.forEach(a => {
+        apps[a.id] = {
+          on: document.getElementById('app-on-' + a.id).checked,
+          qty: document.getElementById('app-qty-' + a.id).value,
+          hrs: document.getElementById('app-hrs-' + a.id).value
+        };
+      });
+      return {
+        brand: {
+          name: document.getElementById('inBrandName').value,
+          tagline: document.getElementById('inBrandTag').value,
+          url: document.getElementById('inBrandUrl').value,
+          footer: document.getElementById('inBrandFoot').value
+        },
+        checks,
+        printFields,
+        drillNotes: document.getElementById('drillNotes').value,
+        calc: {
+          adults: document.getElementById('calcAdults').value,
+          kids: document.getElementById('calcKids').value,
+          pets: document.getElementById('calcPets').value,
+          days: document.getElementById('calcDays').value,
+          gen: document.getElementById('userGenWatts').value,
+          batt: document.getElementById('userBattWh').value,
+          diyAh: document.getElementById('userDiyAh').value,
+          diyType: document.getElementById('userDiyType').value,
+          solarW: document.getElementById('userSolarWatts').value,
+          sunHrs: document.getElementById('userSunHours').value,
+          solarCtrl: document.getElementById('userSolarCtrl').value,
+          apps
+        }
+      };
+    }
+
+    function applyState(state) {
+      if (!state) return;
+      if (state.brand) {
+        document.getElementById('inBrandName').value = state.brand.name || DEFAULT_BRAND.name;
+        document.getElementById('inBrandTag').value = state.brand.tagline || DEFAULT_BRAND.tagline;
+        document.getElementById('inBrandUrl').value = state.brand.url || DEFAULT_BRAND.url;
+        document.getElementById('inBrandFoot').value = state.brand.footer || DEFAULT_BRAND.footer;
+        applyBrandingToUI(state.brand);
+      }
+      if (state.checks) {
+        ALL_CHECKS.forEach(id => {
+          const el = document.getElementById('chk-' + id);
+          const item = document.getElementById('item-' + id);
+          if (el) { el.checked = !!state.checks[id]; if (item) item.classList.toggle('done', el.checked); }
+        });
+      }
+      if (state.printFields) {
+        document.querySelectorAll('[data-print]').forEach(el => {
+          const k = el.getAttribute('data-print');
+          if (state.printFields[k] !== undefined) el.value = state.printFields[k];
+        });
+      }
+      if (state.drillNotes !== undefined) document.getElementById('drillNotes').value = state.drillNotes;
+      if (state.calc) {
+        const c = state.calc;
+        if (c.adults) document.getElementById('calcAdults').value = c.adults;
+        if (c.kids !== undefined) document.getElementById('calcKids').value = c.kids;
+        if (c.pets !== undefined) document.getElementById('calcPets').value = c.pets;
+        if (c.days) document.getElementById('calcDays').value = c.days;
+        if (c.gen !== undefined) document.getElementById('userGenWatts').value = c.gen;
+        if (c.batt !== undefined) document.getElementById('userBattWh').value = c.batt;
+        if (c.diyAh !== undefined) document.getElementById('userDiyAh').value = c.diyAh;
+        if (c.diyType) document.getElementById('userDiyType').value = c.diyType;
+        if (c.solarW !== undefined) document.getElementById('userSolarWatts').value = c.solarW;
+        if (c.sunHrs) document.getElementById('userSunHours').value = c.sunHrs;
+        if (c.solarCtrl) document.getElementById('userSolarCtrl').value = c.solarCtrl;
+        if (c.apps) {
+          APPLIANCES.forEach(a => {
+            const saved = c.apps[a.id];
+            if (saved) {
+              document.getElementById('app-on-' + a.id).checked = !!saved.on;
+              if (saved.qty) document.getElementById('app-qty-' + a.id).value = saved.qty;
+              if (saved.hrs) document.getElementById('app-hrs-' + a.id).value = saved.hrs;
+            }
+          });
+        }
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState())); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(collectState(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'readiness-kit-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          applyState(JSON.parse(e.target.result));
+          updateProgress();
+          recalcAll();
+          showToast('Backup restored successfully');
+        } catch (err) {
+          alert('Could not read that backup file. Please select a valid .json backup.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      document.getElementById('darkModeBtn').innerHTML = isDark ? '&#9728; Light Mode' : '&#127769; Dark Mode';
+      try { localStorage.setItem('readiness_dark_mode', isDark ? '1' : '0'); } catch (e) {}
+    }
+
+    // Restore saved theme on load
+    (function loadTheme() {
+      try {
+        if (localStorage.getItem('readiness_dark_mode') === '1') {
+          document.body.classList.add('dark-mode');
+          const btn = document.getElementById('darkModeBtn');
+          if (btn) btn.innerHTML = '&#9728; Light Mode';
+        }
+      } catch (e) {}
+    })();
+
+    (function init() {
+      buildApplianceRows();
+      document.getElementById('inBrandName').value = DEFAULT_BRAND.name;
+      document.getElementById('inBrandTag').value = DEFAULT_BRAND.tagline;
+      document.getElementById('inBrandUrl').value = DEFAULT_BRAND.url;
+      document.getElementById('inBrandFoot').value = DEFAULT_BRAND.footer;
+      applyBrandingToUI(DEFAULT_BRAND);
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) applyState(JSON.parse(raw));
+      } catch (e) {}
+      updateProgress();
+      recalcAll();
+    })();
+  </script>
+</body>
+</html>
